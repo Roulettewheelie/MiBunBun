@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Intro from './components/Intro/Intro';
 import PasswordPuzzle from './components/Password/PasswordPuzzle';
@@ -158,7 +158,10 @@ export default function App() {
   const showMusicControl = chapter >= 2; // after unlock/christmas
 
   return (
-    <div className="app" ref={mainRef}>
+        <div className="app" ref={mainRef}>
+      <div className="ambient-orb a" aria-hidden="true" />
+      <div className="ambient-orb b" aria-hidden="true" />
+      <div className="ambient-orb c" aria-hidden="true" />
       <FloatingField count={chapter === 11 || chapter === 12 ? 10 : 16} seed={chapter + 3} opacity={chapter === 2 ? 0.45 : 0.28} />
 
       {showMusicControl && (
@@ -196,3 +199,4 @@ export default function App() {
     </div>
   );
 }
+

@@ -1,28 +1,14 @@
-/* Shared animation helpers (kept lightweight; main animations use Framer Motion + inline styles). */
+﻿/* Shared animation helpers (kept lightweight; main animations use Framer Motion + inline styles). */
 
-@keyframes softFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes sparkle {
-  0%, 100% { opacity: 0.2; transform: scale(0.85) rotate(0deg); }
-  50% { opacity: 0.85; transform: scale(1.1) rotate(10deg); }
-}
-
-@keyframes gentleSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 160, 191, 0.0); }
-  50% { box-shadow: 0 0 0 8px rgba(232, 160, 191, 0.08); }
+@keyframes softFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+@keyframes sparkle { 0%, 100% { opacity: 0.2; transform: scale(0.85) rotate(0deg); } 50% { opacity: 0.85; transform: scale(1.1) rotate(10deg); } }
+@keyframes gentleSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 160, 191, 0.0); } 50% { box-shadow: 0 0 0 10px rgba(232, 160, 191, 0.06); } }
+@keyframes shimmer {
+  0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+  20% { opacity: 0.35; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
 }
 
 .float-soft { animation: softFloat 3.6s ease-in-out infinite; }
@@ -30,9 +16,5 @@
 .fade-in-up { animation: fadeInUp 0.6s ease both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .float-soft,
-  .sparkle-soft,
-  .fade-in-up {
-    animation: none !important;
-  }
+  .float-soft, .sparkle-soft, .fade-in-up { animation: none !important; }
 }

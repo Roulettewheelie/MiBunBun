@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { BUNNY_FRAMES } from './bunnyFrames';
 
@@ -43,7 +43,7 @@ export default function Bunny({
   size = 'md',
   className = '',
   style,
-  tint = '#A66A85',
+  tint = '#F0BFD5',
   bounce = false,
   label = 'a tiny ascii bunny',
 }) {
@@ -87,7 +87,7 @@ export default function Bunny({
         color: tint,
         whiteSpace: 'pre',
         userSelect: 'none',
-        textShadow: '0 1px 0 rgba(255,255,255,0.5)',
+        textShadow: '0 0 18px rgba(240,175,203,0.18), 0 2px 10px rgba(0,0,0,0.5)',
         ...style,
       }}
     >
@@ -109,3 +109,4 @@ export default function Bunny({
 
   return content;
 }
+

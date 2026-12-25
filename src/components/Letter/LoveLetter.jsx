@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -16,7 +16,7 @@ export default function LoveLetter({ onNext }) {
   return (
     <section className="screen screen-top scroll-screen" aria-label="The final love letter" style={{ paddingBottom: 'calc(48px + env(safe-area-inset-bottom, 0px))' }}>
       <div style={{ width: '100%', maxWidth: 620, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <SectionHeading label="for you" title="To My Forever Love, Zakyra ♡" note="read this slowly, baby" />
+        <SectionHeading label="for you" title="To My Forever Love, Zakyra â™¡" note="read this slowly, baby" />
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -28,24 +28,24 @@ export default function LoveLetter({ onNext }) {
             className="paper-card"
             style={{
               padding: '28px 22px 24px',
-              background: 'linear-gradient(180deg, #FFFDFC 0%, #FFF8FA 100%)',
+              background: 'linear-gradient(180deg, #35212D 0%, #1B1017 100%)',
               overflow: 'visible',
             }}
           >
-            <div aria-hidden="true" style={{ position: 'absolute', top: 14, right: 18, color: '#E8C9D7', fontSize: 16 }}>♡</div>
-            <div aria-hidden="true" style={{ position: 'absolute', top: 18, left: 18, color: '#ECD7E2', fontSize: 12 }}>✦</div>
-            <div aria-hidden="true" style={{ position: 'absolute', bottom: 16, left: 20, color: '#ECD7E2', fontSize: 12 }}>˚</div>
+            <div aria-hidden="true" style={{ position: 'absolute', top: 14, right: 18, color: '#E8C9D7', fontSize: 16 }}>â™¡</div>
+            <div aria-hidden="true" style={{ position: 'absolute', top: 18, left: 18, color: '#D8BACA', fontSize: 12 }}>âœ¦</div>
+            <div aria-hidden="true" style={{ position: 'absolute', bottom: 16, left: 20, color: '#D8BACA', fontSize: 12 }}>Ëš</div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 22, paddingBottom: 14, borderBottom: '1px solid rgba(232,160,191,0.2)' }}>
-              <p className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', color: '#B0889B' }}>A LETTER FOR KYRA</p>
-              <p className="mono" style={{ fontSize: 9, letterSpacing: '0.1em', color: '#C4A6B6' }}>christmas 2026</p>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 22, paddingBottom: 14, borderBottom: '1px solid rgba(244,184,210,0.18)' }}>
+              <p className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', color: '#DAB8CA' }}>A LETTER FOR KYRA</p>
+              <p className="mono" style={{ fontSize: 9, letterSpacing: '0.1em', color: '#D0B1C2' }}>christmas 2026</p>
             </div>
 
             <div style={{ padding: '0 2px' }}>
               {LETTER_PARAGRAPHS.map((para, i) => {
                 const isGreeting = i === 0;
                 const isSignoff = para === 'forever yours,';
-                const isSignature = para === 'Muhsen ♡';
+                const isSignature = para === 'Muhsen â™¡';
                 const isSmall = para === 'and also...';
                 return (
                   <p
@@ -54,7 +54,7 @@ export default function LoveLetter({ onNext }) {
                     style={{
                       fontSize: isGreeting ? 24 : (isSignature ? 26 : 19),
                       lineHeight: 1.9,
-                      color: isSignature ? '#A0607E' : '#6A4D5D',
+                      color: isSignature ? '#F0BFD5' : '#EBD6E1',
                       marginBottom: (isSignoff || isGreeting || isSmall) ? 10 : 18,
                       marginTop: isSignoff ? 10 : 0,
                       whiteSpace: 'pre-wrap',
@@ -68,26 +68,27 @@ export default function LoveLetter({ onNext }) {
               })}
             </div>
 
-            <div style={{ marginTop: 26, paddingTop: 18, borderTop: '1px solid rgba(232,160,191,0.2)', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+            <div style={{ marginTop: 26, paddingTop: 18, borderTop: '1px solid rgba(244,184,210,0.18)', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10 }}>
                 <Bunny state="sleeping" size="sm" />
-                <p className="hand" style={{ fontSize: 18, color: '#B08A9D', paddingBottom: 6 }}>the bunny is sleepy now...</p>
+                <p className="hand" style={{ fontSize: 18, color: '#D8B8C9', paddingBottom: 6 }}>the bunny is sleepy now...</p>
               </div>
-              <div aria-hidden="true" style={{ color: '#E3C3D3', fontSize: 18, paddingBottom: 4 }}>♡</div>
+              <div aria-hidden="true" style={{ color: '#DDBBCF', fontSize: 18, paddingBottom: 4 }}>â™¡</div>
             </div>
           </article>
         </motion.div>
 
-        <p className="hand" style={{ marginTop: 20, fontSize: 22, color: '#A06A84', textAlign: 'center' }}>
+        <p className="hand" style={{ marginTop: 20, fontSize: 22, color: '#F0C9DB', textAlign: 'center' }}>
           made with all my love
         </p>
 
-        <Divider symbol="♡" />
+        <Divider symbol="â™¡" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          one more thing <span aria-hidden="true">♡</span>
+          one more thing <span aria-hidden="true">â™¡</span>
         </button>
       </div>
     </section>
   );
 }
+

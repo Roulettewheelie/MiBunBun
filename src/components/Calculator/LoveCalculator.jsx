@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+﻿import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -7,7 +7,7 @@ import { LOVE_CALC_STEPS, LOVE_WARNINGS } from '../../data/memories';
 function Burst({ show }) {
   const reduce = useReducedMotion();
   const pieces = useMemo(() => {
-    const symbols = ['♡', '♥', '✦', '✧', '˚', '⋆', '♡', '✿', '⊹', '♡', '✦', '˖', '♡', '✧', '⋆', '♡', '˚', '✦', '♡', '⊹'];
+    const symbols = ['â™¡', 'â™¥', 'âœ¦', 'âœ§', 'Ëš', 'â‹†', 'â™¡', 'âœ¿', 'âŠ¹', 'â™¡', 'âœ¦', 'Ë–', 'â™¡', 'âœ§', 'â‹†', 'â™¡', 'Ëš', 'âœ¦', 'â™¡', 'âŠ¹'];
     return symbols.map((sym, i) => {
       const angle = (i / symbols.length) * Math.PI * 2;
       const dist = 80 + (i % 5) * 28;
@@ -18,7 +18,7 @@ function Burst({ show }) {
         y: Math.sin(angle) * dist - 20,
         rot: (i * 37) % 120 - 60,
         size: 14 + (i % 4) * 6,
-        color: ['#E8A0BF', '#F2C6D8', '#EBCB9A', '#D89AB5', '#F0D5E2', '#E7B9D0'][i % 6],
+        color: ['#E8A0BF', '#F2C6D8', '#EBCB9A', '#F0AFCB', '#F0D5E2', '#E7B9D0'][i % 6],
         delay: (i % 6) * 0.02,
       };
     });
@@ -41,7 +41,7 @@ function Burst({ show }) {
           initial={{ opacity: 0, x: 0, y: 0, scale: 0.3, rotate: 0 }}
           animate={reduce ? { opacity: [0, 1, 0] } : { opacity: [0, 1, 1, 0], x: p.x, y: p.y, scale: [0.3, 1.1, 1], rotate: p.rot }}
           transition={{ duration: reduce ? 0.4 : 1.4, delay: p.delay, ease: 'easeOut' }}
-          style={{ position: 'absolute', left: '50%', top: '42%', color: p.color, fontSize: p.size, fontFamily: '"DM Mono", monospace', textShadow: '0 2px 8px rgba(166,106,133,0.2)' }}
+          style={{ position: 'absolute', left: '50%', top: '42%', color: p.color, fontSize: p.size, fontFamily: '"DM Mono", monospace', textShadow: '0 2px 8px rgba(244,184,210,0.2)' }}
         >
           {p.sym}
         </motion.span>
@@ -135,30 +135,30 @@ export default function LoveCalculator({ onNext }) {
             style={{
               width: '100%',
               padding: '20px 18px 18px',
-              background: phase === 'boom' || phase === 'result' ? 'linear-gradient(180deg, #FFF8FB 0%, #FFF2F7 100%)' : '#FFF9FC',
+              background: phase === 'boom' || phase === 'result' ? 'linear-gradient(180deg, rgba(45, 28, 38, 0.96) 0%, rgba(28, 17, 24, 0.96) 100%)' : 'rgba(38, 24, 33, 0.96)',
               overflow: 'visible',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingBottom: 12, marginBottom: 16, borderBottom: '1px solid rgba(232,160,191,0.2)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, paddingBottom: 12, marginBottom: 16, borderBottom: '1px solid rgba(244,184,210,0.18)' }}>
               <div style={{ display: 'flex', gap: 6 }} aria-hidden="true">
                 <span style={{ width: 8, height: 8, borderRadius: 999, background: '#F2C6D8' }} />
                 <span style={{ width: 8, height: 8, borderRadius: 999, background: '#ECD7B8' }} />
                 <span style={{ width: 8, height: 8, borderRadius: 999, background: '#DCC8DD' }} />
               </div>
-              <p className="mono" style={{ fontSize: 9, letterSpacing: '0.14em', color: '#B07A93' }}>LOVE_CALC_v1.0</p>
+              <p className="mono" style={{ fontSize: 9, letterSpacing: '0.14em', color: '#E6C2D5' }}>LOVE_CALC_v1.0</p>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12, marginBottom: 16 }}>
               <label style={{ display: 'block' }}>
-                <span className="mono" style={{ display: 'block', fontSize: 9, letterSpacing: '0.14em', color: '#B0889B', marginBottom: 6 }}>NAME 01</span>
-                <div style={{ minHeight: 48, padding: '12px 14px', borderRadius: 12, background: '#FFF6F9', border: '1px solid rgba(232,160,191,0.45)', fontFamily: '"DM Mono", monospace', fontSize: 16, color: '#65465B' }}>
+                <span className="mono" style={{ display: 'block', fontSize: 9, letterSpacing: '0.14em', color: '#DAB8CA', marginBottom: 6 }}>NAME 01</span>
+                <div style={{ minHeight: 48, padding: '12px 14px', borderRadius: 12, background: 'rgba(20, 12, 17, 0.72)', border: '1px solid rgba(244,184,210,0.34)', fontFamily: '"DM Mono", monospace', fontSize: 16, color: '#F8EEF2' }}>
                   Muhsen
                 </div>
               </label>
               <div aria-hidden="true" style={{ textAlign: 'center', color: '#D4A8BE', fontSize: 14 }}>+</div>
               <label style={{ display: 'block' }}>
-                <span className="mono" style={{ display: 'block', fontSize: 9, letterSpacing: '0.14em', color: '#B0889B', marginBottom: 6 }}>NAME 02</span>
-                <div style={{ minHeight: 48, padding: '12px 14px', borderRadius: 12, background: '#FFF6F9', border: '1px solid rgba(232,160,191,0.45)', fontFamily: '"DM Mono", monospace', fontSize: 16, color: '#65465B' }}>
+                <span className="mono" style={{ display: 'block', fontSize: 9, letterSpacing: '0.14em', color: '#DAB8CA', marginBottom: 6 }}>NAME 02</span>
+                <div style={{ minHeight: 48, padding: '12px 14px', borderRadius: 12, background: 'rgba(20, 12, 17, 0.72)', border: '1px solid rgba(244,184,210,0.34)', fontFamily: '"DM Mono", monospace', fontSize: 16, color: '#F8EEF2' }}>
                   Zakyra
                 </div>
               </label>
@@ -171,8 +171,8 @@ export default function LoveCalculator({ onNext }) {
               disabled={phase !== 'idle' && phase !== 'result'}
               style={{ width: '100%', marginBottom: 18 }}
             >
-              {phase === 'idle' ? (<><span aria-hidden="true">♡</span> CALCULATE LOVE <span aria-hidden="true">♡</span></>) :
-               phase === 'result' ? (<><span aria-hidden="true">♡</span> CALCULATED <span aria-hidden="true">♡</span></>) :
+              {phase === 'idle' ? (<><span aria-hidden="true">â™¡</span> CALCULATE LOVE <span aria-hidden="true">â™¡</span></>) :
+               phase === 'result' ? (<><span aria-hidden="true">â™¡</span> CALCULATED <span aria-hidden="true">â™¡</span></>) :
                'CALCULATING...'}
             </button>
 
@@ -180,8 +180,8 @@ export default function LoveCalculator({ onNext }) {
               style={{
                 minHeight: 130,
                 borderRadius: 14,
-                background: 'linear-gradient(180deg, #FFF4F8 0%, #FBEFF4 100%)',
-                border: '1px solid rgba(232,160,191,0.28)',
+                background: 'linear-gradient(180deg, rgba(32, 20, 27, 0.9) 0%, rgba(44, 27, 37, 0.92) 100%)',
+                border: '1px solid rgba(244,184,210,0.24)',
                 padding: '18px 16px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -193,18 +193,18 @@ export default function LoveCalculator({ onNext }) {
               }}
               aria-live="polite"
             >
-              <p className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', color: '#B0889B', marginBottom: 10 }}>COMPATIBILITY</p>
+              <p className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', color: '#DAB8CA', marginBottom: 10 }}>COMPATIBILITY</p>
               <p
                 className="mono"
                 style={{
                   fontSize: phase === 'result' ? 54 : 44,
                   lineHeight: 1,
-                  color: '#C06E93',
+                  color: '#F2AFCB',
                   fontWeight: 500,
-                  textShadow: phase === 'result' ? '0 4px 18px rgba(232,160,191,0.35)' : 'none',
+                  textShadow: phase === 'result' ? '0 4px 18px rgba(244,184,210,0.30)' : 'none',
                 }}
               >
-                {phase === 'result' ? '∞%' : display}
+                {phase === 'result' ? 'âˆž%' : display}
               </p>
 
               <div style={{ minHeight: 52, marginTop: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -214,13 +214,13 @@ export default function LoveCalculator({ onNext }) {
                   </p>
                 )}
                 {phase === 'boom' && (
-                  <p className="mono" style={{ fontSize: 11, color: '#C06E93', letterSpacing: '0.08em' }}>LOVE OVERFLOWING...</p>
+                  <p className="mono" style={{ fontSize: 11, color: '#F2AFCB', letterSpacing: '0.08em' }}>LOVE OVERFLOWING...</p>
                 )}
                 {phase === 'result' && (
-                  <p className="hand" style={{ fontSize: 24, color: '#A06A84' }}>too much love to measure</p>
+                  <p className="hand" style={{ fontSize: 24, color: '#F0C9DB' }}>too much love to measure</p>
                 )}
                 {phase === 'idle' && (
-                  <p className="mono" style={{ fontSize: 10, color: '#C4A3B3', letterSpacing: '0.06em' }}>ready when you are</p>
+                  <p className="mono" style={{ fontSize: 10, color: '#D0B1C2', letterSpacing: '0.06em' }}>ready when you are</p>
                 )}
               </div>
             </div>
@@ -236,11 +236,11 @@ export default function LoveCalculator({ onNext }) {
               style={{ width: '100%', maxWidth: 420, marginTop: 20, textAlign: 'center' }}
             >
               <div className="paper-card" style={{ padding: '22px 20px', marginBottom: 18 }}>
-                <p className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: '#B07A93', marginBottom: 10 }}>MUHSEN ♡ ZAKYRA</p>
-                <p className="serif" style={{ fontSize: 24, lineHeight: 1.6, color: '#7A556A', marginBottom: 10, textWrap: 'balance' }}>
+                <p className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: '#E6C2D5', marginBottom: 10 }}>MUHSEN â™¡ ZAKYRA</p>
+                <p className="serif" style={{ fontSize: 24, lineHeight: 1.6, color: '#F0DCE6', marginBottom: 10, textWrap: 'balance' }}>
                   some things were never meant to be measured.
                 </p>
-                <p className="hand" style={{ fontSize: 34, color: '#C06E93' }}>MY FOREVER LOVE ♡</p>
+                <p className="hand" style={{ fontSize: 34, color: '#F2AFCB' }}>MY FOREVER LOVE â™¡</p>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: 12, minHeight: 110, marginBottom: 10 }}>
@@ -259,15 +259,15 @@ export default function LoveCalculator({ onNext }) {
                   className="soft-card"
                   style={{ padding: '10px 14px', maxWidth: 220, marginTop: 8 }}
                 >
-                  <p className="hand" style={{ fontSize: 21, color: '#8A5E74', lineHeight: 1.35 }}>
+                  <p className="hand" style={{ fontSize: 21, color: '#F0D2E0', lineHeight: 1.35 }}>
                     i think you broke the calculator...
                   </p>
                 </motion.div>
               </div>
 
-              <Divider symbol="✧" />
+              <Divider symbol="âœ§" />
               <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-                next memory <span aria-hidden="true">♡</span>
+                next memory <span aria-hidden="true">â™¡</span>
               </button>
             </motion.div>
           )}
@@ -276,10 +276,11 @@ export default function LoveCalculator({ onNext }) {
         {phase === 'idle' && (
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, marginTop: 18 }}>
             <Bunny state="curious" size="sm" />
-            <p className="hand" style={{ fontSize: 20, color: '#A06A84', paddingBottom: 8 }}>let's measure this...</p>
+            <p className="hand" style={{ fontSize: 20, color: '#F0C9DB', paddingBottom: 8 }}>let's measure this...</p>
           </div>
         )}
       </div>
     </section>
   );
 }
+

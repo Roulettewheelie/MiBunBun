@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 
 export default function PhotoFrame({
   src,
@@ -20,9 +20,9 @@ export default function PhotoFrame({
         width: '100%',
         aspectRatio: aspect,
         overflow: 'hidden',
-        background: '#F8EDF1',
+        background: '#2A1822',
         borderRadius: 2,
-        border: '1px solid rgba(232,160,191,0.15)',
+        border: '1px solid rgba(244,184,210,0.18)',
         position: 'relative',
         ...style,
       }}
@@ -37,15 +37,15 @@ export default function PhotoFrame({
             justifyContent: 'center',
             flexDirection: 'column',
             gap: 10,
-            background: 'linear-gradient(180deg, #FBEFF4 0%, #F7E6EC 100%)',
-            color: '#B4879B',
+            background: 'linear-gradient(180deg, rgba(44, 27, 37, 0.92) 0%, #24131D 100%)',
+            color: '#E3C2D3',
             padding: 20,
             textAlign: 'center',
           }}
           aria-label={alt}
           role="img"
         >
-          <span aria-hidden="true" style={{ fontSize: 22, color: '#D3A8BE' }}>♡</span>
+          <span aria-hidden="true" style={{ fontSize: 22, color: '#E8C6D8' }}>â™¡</span>
           <span className="hand" style={{ fontSize: 22, lineHeight: 1.3 }}>
             {fallbackNote || 'a photo belongs here'}
           </span>
@@ -72,3 +72,4 @@ export default function PhotoFrame({
     </div>
   );
 }
+

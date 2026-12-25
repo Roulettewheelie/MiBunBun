@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -17,8 +17,8 @@ function PhotoWithFallback({ src, alt, style, className }) {
           justifyContent: 'center',
           flexDirection: 'column',
           gap: 10,
-          background: 'linear-gradient(180deg, #FBEFF4 0%, #F7E6EC 100%)',
-          color: '#B4879B',
+          background: 'linear-gradient(180deg, rgba(44, 27, 37, 0.92) 0%, #24131D 100%)',
+          color: '#E3C2D3',
           padding: 20,
           textAlign: 'center',
           minHeight: 220,
@@ -26,7 +26,7 @@ function PhotoWithFallback({ src, alt, style, className }) {
         aria-label={alt}
         role="img"
       >
-        <span aria-hidden="true" style={{ fontSize: 22, color: '#D3A8BE' }}>♡</span>
+        <span aria-hidden="true" style={{ fontSize: 22, color: '#E8C6D8' }}>â™¡</span>
         <span className="hand" style={{ fontSize: 22, lineHeight: 1.3 }}>a photo belongs here</span>
         <span className="mono" style={{ fontSize: 9, letterSpacing: '0.08em', opacity: 0.8, wordBreak: 'break-word' }}>
           place {src.replace('/assets/images/', '')} in public/assets/images
@@ -72,25 +72,25 @@ export default function NailsMemory({ onNext }) {
                 inset: 0,
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
-                background: '#FFF9FC',
+                background: 'rgba(38, 24, 33, 0.96)',
                 padding: '14px 14px 18px',
                 borderRadius: 4,
                 boxShadow: '0 10px 28px rgba(101,70,91,0.14), 0 2px 4px rgba(101,70,91,0.06)',
-                border: '1px solid rgba(232,160,191,0.25)',
+                border: '1px solid rgba(244,184,210,0.24)',
               }}
             >
-              <div aria-hidden="true" style={{ position: 'absolute', top: -8, left: '50%', transform: 'translateX(-50%) rotate(-2deg)', width: 70, height: 22, background: 'rgba(250,218,221,0.75)', border: '1px solid rgba(232,160,191,0.2)', borderRadius: 2, zIndex: 2 }} />
-              <div style={{ width: '100%', aspectRatio: '4 / 5', overflow: 'hidden', background: '#F8EDF1', borderRadius: 2, border: '1px solid rgba(232,160,191,0.15)' }}>
+              <div aria-hidden="true" style={{ position: 'absolute', top: -8, left: '50%', transform: 'translateX(-50%) rotate(-2deg)', width: 70, height: 22, background: 'rgba(244,184,210,0.18)', border: '1px solid rgba(244,184,210,0.18)', borderRadius: 2, zIndex: 2 }} />
+              <div style={{ width: '100%', aspectRatio: '4 / 5', overflow: 'hidden', background: '#2A1822', borderRadius: 2, border: '1px solid rgba(244,184,210,0.18)' }}>
                 <PhotoWithFallback
                   src={NAILS_MEMORY.image}
                   alt={NAILS_MEMORY.alt}
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'saturate(0.92) contrast(0.98) brightness(1.02)' }}
                 />
               </div>
-              <p className="hand" style={{ marginTop: 14, fontSize: 24, color: '#A06A84', textAlign: 'center' }}>
-                the very first glimpse ♡
+              <p className="hand" style={{ marginTop: 14, fontSize: 24, color: '#F0C9DB', textAlign: 'center' }}>
+                the very first glimpse â™¡
               </p>
-              <p className="mono" style={{ marginTop: 6, fontSize: 9, color: '#C4A3B3', textAlign: 'center', letterSpacing: '0.1em' }}>
+              <p className="mono" style={{ marginTop: 6, fontSize: 9, color: '#D0B1C2', textAlign: 'center', letterSpacing: '0.1em' }}>
                 tap to flip
               </p>
             </div>
@@ -103,11 +103,11 @@ export default function NailsMemory({ onNext }) {
                 backfaceVisibility: 'hidden',
                 WebkitBackfaceVisibility: 'hidden',
                 transform: 'rotateY(180deg)',
-                background: '#FFF9FC',
+                background: 'rgba(38, 24, 33, 0.96)',
                 padding: '28px 24px',
                 borderRadius: 4,
                 boxShadow: '0 10px 28px rgba(101,70,91,0.14), 0 2px 4px rgba(101,70,91,0.06)',
-                border: '1px solid rgba(232,160,191,0.25)',
+                border: '1px solid rgba(244,184,210,0.24)',
                 minHeight: 420,
                 display: 'flex',
                 flexDirection: 'column',
@@ -115,12 +115,12 @@ export default function NailsMemory({ onNext }) {
                 justifyContent: 'center',
               }}
             >
-              <div aria-hidden="true" style={{ position: 'absolute', top: 14, left: 16, color: '#E7C7D7', fontSize: 16 }}>✦</div>
-              <div aria-hidden="true" style={{ position: 'absolute', bottom: 16, right: 18, color: '#E7C7D7', fontSize: 14 }}>♡</div>
-              <p className="hand" style={{ fontSize: 30, lineHeight: 1.6, color: '#7A556A', textAlign: 'center', whiteSpace: 'pre-line', maxWidth: 260 }}>
+              <div aria-hidden="true" style={{ position: 'absolute', top: 14, left: 16, color: '#EBC6D8', fontSize: 16 }}>âœ¦</div>
+              <div aria-hidden="true" style={{ position: 'absolute', bottom: 16, right: 18, color: '#EBC6D8', fontSize: 14 }}>â™¡</div>
+              <p className="hand" style={{ fontSize: 30, lineHeight: 1.6, color: '#F0DCE6', textAlign: 'center', whiteSpace: 'pre-line', maxWidth: 260 }}>
                 {NAILS_MEMORY.back}
               </p>
-              <p className="mono" style={{ marginTop: 18, fontSize: 9, color: '#C4A3B3', letterSpacing: '0.1em' }}>
+              <p className="mono" style={{ marginTop: 18, fontSize: 9, color: '#D0B1C2', letterSpacing: '0.1em' }}>
                 tap to flip back
               </p>
             </div>
@@ -128,7 +128,7 @@ export default function NailsMemory({ onNext }) {
         </div>
 
         <div className="paper-card" style={{ padding: '22px 20px', maxWidth: 360, width: '100%', marginBottom: 20 }}>
-          <p className="serif" style={{ fontSize: 19, lineHeight: 1.85, color: '#6A4D5D', textAlign: 'center', whiteSpace: 'pre-line' }}>
+          <p className="serif" style={{ fontSize: 19, lineHeight: 1.85, color: '#EBD6E1', textAlign: 'center', whiteSpace: 'pre-line' }}>
             {NAILS_MEMORY.caption}
           </p>
         </div>
@@ -136,16 +136,17 @@ export default function NailsMemory({ onNext }) {
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, marginBottom: 20 }}>
           <Bunny state="curious" size="sm" />
           <div className="soft-card" style={{ padding: '8px 14px' }}>
-            <p className="hand" style={{ fontSize: 20, color: '#8A5E74' }}>{NAILS_MEMORY.bunny}</p>
+            <p className="hand" style={{ fontSize: 20, color: '#F0D2E0' }}>{NAILS_MEMORY.bunny}</p>
           </div>
         </div>
 
-        <Divider symbol="✦" />
+        <Divider symbol="âœ¦" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          keep going <span aria-hidden="true">♡</span>
+          keep going <span aria-hidden="true">â™¡</span>
         </button>
       </div>
     </section>
   );
 }
+

@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+﻿import { useMemo } from 'react';
 
-const SYMBOLS = ['♡', '✦', '˚', '⋆', '✧', '⊹', '˖', '❀'];
+const SYMBOLS = ['â™¡', 'âœ¦', 'Ëš', 'â‹†', 'âœ§', 'âŠ¹', 'Ë–', 'â€'];
 
 export function FloatingField({ count = 14, seed = 1, opacity = 0.35 }) {
   const items = useMemo(() => {
@@ -57,7 +57,7 @@ export function CornerTag({ children, style }) {
         position: 'absolute',
         fontSize: 10,
         letterSpacing: '0.12em',
-        color: '#D0A8BC',
+        color: '#E1B9CC',
         ...style,
       }}
     >
@@ -66,7 +66,7 @@ export function CornerTag({ children, style }) {
   );
 }
 
-export function Divider({ symbol = '♡' }) {
+export function Divider({ symbol = 'â™¡' }) {
   return <div className="divider" aria-hidden="true"><span>{symbol}</span></div>;
 }
 
@@ -75,7 +75,7 @@ export function SectionHeading({ label, title, note }) {
     <div style={{ textAlign: 'center', marginBottom: 22, width: '100%' }}>
       {label && <p className="chapter-title" style={{ marginBottom: 8 }}>{label}</p>}
       {title && <h2 className="chapter-heading" style={{ marginBottom: note ? 10 : 0 }}>{title}</h2>}
-      {note && <p className="hand" style={{ color: '#A06A84', fontSize: 20, lineHeight: 1.4 }}>{note}</p>}
+      {note && <p className="hand" style={{ color: '#F0C9DB', fontSize: 20, lineHeight: 1.4 }}>{note}</p>}
     </div>
   );
 }
@@ -89,11 +89,11 @@ export function SpeechBubble({ children, style, pointer = 'bottom' }) {
         padding: '10px 16px',
         fontFamily: '"Caveat", cursive',
         fontSize: 22,
-        color: '#7A556A',
-        background: '#FFF9FC',
-        border: '1px solid rgba(232,160,191,0.45)',
+        color: '#F0DCE6',
+        background: 'rgba(38, 24, 33, 0.96)',
+        border: '1px solid rgba(244,184,210,0.34)',
         borderRadius: 14,
-        boxShadow: '0 4px 10px rgba(166,106,133,0.08)',
+        boxShadow: '0 4px 10px rgba(0,0,0,0.22)',
         ...style,
       }}
     >
@@ -107,12 +107,14 @@ export function SpeechBubble({ children, style, pointer = 'bottom' }) {
           ...(pointer === 'bottom' ? { bottom: -7 } : { top: -7 }),
           width: 12,
           height: 12,
-          background: '#FFF9FC',
-          borderRight: '1px solid rgba(232,160,191,0.45)',
-          borderBottom: '1px solid rgba(232,160,191,0.45)',
+          background: 'rgba(38, 24, 33, 0.96)',
+          borderRight: '1px solid rgba(244,184,210,0.34)',
+          borderBottom: '1px solid rgba(244,184,210,0.34)',
           rotate: pointer === 'bottom' ? '45deg' : '225deg',
         }}
       />
     </div>
   );
 }
+
+

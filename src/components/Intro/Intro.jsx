@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 
@@ -37,12 +37,12 @@ export default function Intro({ onNext }) {
 
   return (
     <section className="screen" aria-label="Opening scene">
-      <div style={{ width: '100%', maxWidth: 420, margin: '0 auto', textAlign: 'center', position: 'relative', minHeight: 'min(72vh, 620px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px 8px' }}>
+      <div className='scene-stage' style={{ width: '100%', maxWidth: 520, margin: '0 auto', textAlign: 'center', position: 'relative', minHeight: 'min(72vh, 640px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '28px 18px' }}>
 
-        <div aria-hidden="true" style={{ position: 'absolute', top: '8%', left: '10%', color: '#E8B9CE', fontSize: 18 }}>✦</div>
-        <div aria-hidden="true" style={{ position: 'absolute', top: '16%', right: '12%', color: '#EBC6D7', fontSize: 14 }}>˚</div>
-        <div aria-hidden="true" style={{ position: 'absolute', bottom: '24%', left: '14%', color: '#E8B9CE', fontSize: 12 }}>⋆</div>
-        <div aria-hidden="true" style={{ position: 'absolute', bottom: '18%', right: '10%', color: '#EBC6D7', fontSize: 16 }}>♡</div>
+        <div aria-hidden="true" style={{ position: 'absolute', top: '8%', left: '10%', color: '#F0BFD5', fontSize: 18 }}>âœ¦</div>
+        <div aria-hidden="true" style={{ position: 'absolute', top: '16%', right: '12%', color: '#DDA7C2', fontSize: 14 }}>Ëš</div>
+        <div aria-hidden="true" style={{ position: 'absolute', bottom: '24%', left: '14%', color: '#F0BFD5', fontSize: 12 }}>â‹†</div>
+        <div aria-hidden="true" style={{ position: 'absolute', bottom: '18%', right: '10%', color: '#DDA7C2', fontSize: 16 }}>â™¡</div>
 
         <div style={{ minHeight: 120, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: 10, marginBottom: 28 }}>
           {LINES.map((line, i) => (
@@ -51,10 +51,10 @@ export default function Intro({ onNext }) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: lineIndex >= i ? 1 : 0, y: lineIndex >= i ? 0 : 8 }}
               transition={{ duration: reduce ? 0.01 : 0.7, ease: 'easeOut' }}
-              className={i === 0 ? 'hand' : 'serif'}
+              className={i === 0 ? 'hand glow-text' : 'serif glow-text'}
               style={{
                 fontSize: i === 0 ? 34 : 24,
-                color: i === 0 ? '#A06A84' : '#7A556A',
+                color: i === 0 ? '#F0C9DB' : '#F0DCE6',
                 lineHeight: 1.3,
                 maxWidth: 300,
                 textWrap: 'balance',
@@ -67,8 +67,8 @@ export default function Intro({ onNext }) {
 
         <div style={{ position: 'relative', width: '100%', height: 220, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
           {/* ground */}
-          <div aria-hidden="true" style={{ position: 'absolute', bottom: 28, left: '10%', right: '10%', height: 1, background: 'linear-gradient(90deg, transparent, #E8C3D4 20%, #E8C3D4 80%, transparent)' }} />
-          <div aria-hidden="true" style={{ position: 'absolute', bottom: 10, left: '25%', right: '25%', height: 18, background: 'radial-gradient(ellipse at center, rgba(232,160,191,0.18) 0%, transparent 70%)', filter: 'blur(2px)' }} />
+          <div aria-hidden="true" style={{ position: 'absolute', bottom: 28, left: '10%', right: '10%', height: 1, background: 'linear-gradient(90deg, transparent, rgba(244,184,210,0.55) 20%, rgba(244,184,210,0.55) 80%, transparent)' }} />
+          <div aria-hidden="true" style={{ position: 'absolute', bottom: 10, left: '25%', right: '25%', height: 18, background: 'radial-gradient(ellipse at center, rgba(244,184,210,0.24) 0%, transparent 70%)', filter: 'blur(2px)' }} />
 
           {/* carrot poking out */}
           <motion.div
@@ -81,8 +81,8 @@ export default function Intro({ onNext }) {
             <div style={{ fontFamily: '"DM Mono", monospace', color: '#C9899F', fontSize: 11, lineHeight: 1.1, whiteSpace: 'pre' }}>
               {`  \\|/\n  /|\\`}
             </div>
-            <div style={{ width: 10, height: 18, background: 'linear-gradient(180deg, #F2B8A0, #E8A48A)', borderRadius: '4px 4px 8px 8px', margin: '0 auto', border: '1px solid rgba(166,106,133,0.2)' }} />
-            <div style={{ width: 22, height: 6, background: '#EEDAE4', borderRadius: '50%', margin: '-1px auto 0', border: '1px solid rgba(232,160,191,0.25)' }} />
+            <div style={{ width: 10, height: 18, background: 'linear-gradient(180deg, #F2B8A0, #E8A48A)', borderRadius: '4px 4px 8px 8px', margin: '0 auto', border: '1px solid rgba(244,184,210,0.25)' }} />
+            <div style={{ width: 22, height: 6, background: '#5A3346', borderRadius: '50%', margin: '-1px auto 0', border: '1px solid rgba(244,184,210,0.22)' }} />
           </motion.div>
 
           {/* the bunny */}
@@ -100,7 +100,7 @@ export default function Intro({ onNext }) {
               <motion.div
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                style={{ position: 'absolute', top: -26, right: -8, fontFamily: '"DM Mono", monospace', color: '#D489A8', fontSize: 18 }}
+                style={{ position: 'absolute', top: -26, right: -8, fontFamily: '"DM Mono", monospace', color: '#F0B7D0', fontSize: 18 }}
               >
                 !
               </motion.div>
@@ -115,14 +115,17 @@ export default function Intro({ onNext }) {
           transition={{ duration: reduce ? 0.01 : 0.6 }}
           style={{ marginTop: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}
         >
-          <p className="hand" style={{ fontSize: 22, color: '#A06A84' }}>
+          <p className="hand" style={{ fontSize: 22, color: '#F0C9DB' }}>
             the bunny found something...
           </p>
           <button className="btn-pink" onClick={onNext} aria-label="Follow the bunny">
-            <span aria-hidden="true">♡</span> come see <span aria-hidden="true">♡</span>
+            <span aria-hidden="true">â™¡</span> come see <span aria-hidden="true">â™¡</span>
           </button>
         </motion.div>
       </div>
     </section>
   );
 }
+
+
+

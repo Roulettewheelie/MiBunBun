@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -14,19 +14,19 @@ function GifFrame({ src, alt }) {
         aspectRatio: '1 / 1',
         borderRadius: 14,
         overflow: 'hidden',
-        background: 'linear-gradient(180deg, #FBEFF4 0%, #F6E6EE 100%)',
-        border: '1px solid rgba(232,160,191,0.2)',
+        background: 'linear-gradient(180deg, rgba(44, 27, 37, 0.92) 0%, #F6E6EE 100%)',
+        border: '1px solid rgba(244,184,210,0.18)',
         position: 'relative',
       }}
     >
       {broken || !src ? (
         <div
-          style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 20, textAlign: 'center', color: '#B4879B' }}
+          style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 20, textAlign: 'center', color: '#E3C2D3' }}
           role="img"
           aria-label={alt}
         >
-          <div aria-hidden="true" style={{ fontFamily: '"DM Mono", monospace', fontSize: 20, color: '#D3A8BE', lineHeight: 1.2 }}>
-            ʕ •ᴥ•ʔ
+          <div aria-hidden="true" style={{ fontFamily: '"DM Mono", monospace', fontSize: 20, color: '#E8C6D8', lineHeight: 1.2 }}>
+            Ê• â€¢á´¥â€¢Ê”
           </div>
           <p className="hand" style={{ fontSize: 22, lineHeight: 1.3 }}>a cute bear gif belongs here</p>
           <p className="mono" style={{ fontSize: 9, letterSpacing: '0.06em', wordBreak: 'break-word', maxWidth: 220 }}>
@@ -92,7 +92,7 @@ export default function MochaMilk({ onNext }) {
   return (
     <section className="screen screen-top scroll-screen" aria-label="Mocha and Milk Bear">
       <div style={{ width: '100%', maxWidth: 500, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <SectionHeading label="memory 06" title="us, but as two little bears ♡" note="soft, silly, and very us" />
+        <SectionHeading label="memory 06" title="us, but as two little bears â™¡" note="soft, silly, and very us" />
 
         <div
           className="paper-card"
@@ -101,7 +101,7 @@ export default function MochaMilk({ onNext }) {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
         >
-          <div aria-hidden="true" style={{ position: 'absolute', top: 10, right: 14, color: '#E7C7D7', fontSize: 14 }}>✧</div>
+          <div aria-hidden="true" style={{ position: 'absolute', top: 10, right: 14, color: '#EBC6D8', fontSize: 14 }}>âœ§</div>
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -113,11 +113,11 @@ export default function MochaMilk({ onNext }) {
             >
               <GifFrame src={card.gif} alt={card.alt} />
               <div style={{ marginTop: 16, padding: '0 4px' }}>
-                <p className="serif" style={{ fontSize: 21, lineHeight: 1.7, color: '#6A4D5D', textAlign: 'center' }}>
+                <p className="serif" style={{ fontSize: 21, lineHeight: 1.7, color: '#EBD6E1', textAlign: 'center' }}>
                   {card.caption}
                 </p>
                 {card.note && (
-                  <p className="mono" style={{ fontSize: 9, color: '#B08A9D', textAlign: 'center', marginTop: 10, letterSpacing: '0.04em', lineHeight: 1.7 }}>
+                  <p className="mono" style={{ fontSize: 9, color: '#D8B8C9', textAlign: 'center', marginTop: 10, letterSpacing: '0.04em', lineHeight: 1.7 }}>
                     {card.note}
                   </p>
                 )}
@@ -135,7 +135,7 @@ export default function MochaMilk({ onNext }) {
                 transition={{ duration: 1.2, delay: h.delay, ease: 'easeOut' }}
                 style={{ position: 'absolute', color: '#E7A9C2', fontSize: h.size }}
               >
-                ♡
+                â™¡
               </motion.span>
             ))}
           </div>
@@ -143,7 +143,7 @@ export default function MochaMilk({ onNext }) {
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, width: '100%', maxWidth: 390, marginBottom: 14 }}>
           <button type="button" className="btn-ghost" onClick={() => go(-1)} aria-label="Previous card" disabled={index === 0} style={{ minWidth: 64, opacity: index === 0 ? 0.45 : 1, padding: '10px 14px' }}>
-            <span aria-hidden="true">←</span>
+            <span aria-hidden="true">â†</span>
           </button>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }} aria-label={`Card ${index + 1} of ${total}`}>
             {BEAR_CARDS.map((_, i) => (
@@ -155,12 +155,12 @@ export default function MochaMilk({ onNext }) {
                 aria-current={i === index ? 'true' : undefined}
                 style={{ width: 28, height: 28, borderRadius: 999, border: 'none', background: 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 0 }}
               >
-                <span style={{ width: i === index ? 18 : 7, height: 7, borderRadius: 999, background: i === index ? '#D89AB5' : '#E8CDD9', transition: 'all 0.25s ease', display: 'block' }} />
+                <span style={{ width: i === index ? 18 : 7, height: 7, borderRadius: 999, background: i === index ? '#F0AFCB' : '#6A4558', transition: 'all 0.25s ease', display: 'block' }} />
               </button>
             ))}
           </div>
           <button type="button" className="btn-ghost" onClick={() => go(1)} aria-label="Next card" disabled={index === total - 1} style={{ minWidth: 64, opacity: index === total - 1 ? 0.45 : 1, padding: '10px 14px' }}>
-            <span aria-hidden="true">→</span>
+            <span aria-hidden="true">â†’</span>
           </button>
         </div>
 
@@ -174,22 +174,23 @@ export default function MochaMilk({ onNext }) {
         </div>
 
         <div style={{ minHeight: 40, marginBottom: 10 }}>
-          <p className="hand" style={{ fontSize: 24, color: '#A06A84', textAlign: 'center' }} aria-live="polite">
-            {who === 'mocha' ? 'i love my milk ♡' : who === 'milk' ? 'and milk loves mocha ♡' : 'mocha & milk, always.'}
+          <p className="hand" style={{ fontSize: 24, color: '#F0C9DB', textAlign: 'center' }} aria-live="polite">
+            {who === 'mocha' ? 'i love my milk â™¡' : who === 'milk' ? 'and milk loves mocha â™¡' : 'mocha & milk, always.'}
           </p>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, marginBottom: 10 }}>
           <Bunny state="happy" size="sm" />
-          <p className="hand" style={{ fontSize: 20, color: '#A06A84', paddingBottom: 8 }}>this is so us.</p>
+          <p className="hand" style={{ fontSize: 20, color: '#F0C9DB', paddingBottom: 8 }}>this is so us.</p>
         </div>
 
-        <Divider symbol="♡" />
+        <Divider symbol="â™¡" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          next memory <span aria-hidden="true">♡</span>
+          next memory <span aria-hidden="true">â™¡</span>
         </button>
       </div>
     </section>
   );
 }
+

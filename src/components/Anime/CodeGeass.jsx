@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import PhotoFrame from '../PhotoFrame';
@@ -7,7 +7,7 @@ import { CODE_GEASS } from '../../data/memories';
 
 function ChessPiece({ type, color, selected, onClick, label }) {
   // Simple original SVG chess piece silhouettes (not copyrighted artwork).
-  const fill = color === 'black' ? '#7A556A' : '#FFF6F9';
+  const fill = color === 'black' ? '#F0DCE6' : 'rgba(20, 12, 17, 0.72)';
   const stroke = '#A66A85';
   const accent = color === 'black' ? '#D8B9C9' : '#E8BFD0';
   return (
@@ -77,14 +77,14 @@ export default function CodeGeass({ onNext }) {
       <div style={{ width: '100%', maxWidth: 520, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
         <SectionHeading label="memory 05" title={CODE_GEASS.title} note="a little universe of our own" />
 
-        <div className="paper-card" style={{ width: '100%', padding: '22px 18px 20px', marginBottom: 20, background: 'linear-gradient(180deg, #FBF5FA 0%, #F8F1F8 40%, #FFF9FC 100%)' }}>
+        <div className="paper-card" style={{ width: '100%', padding: '22px 18px 20px', marginBottom: 20, background: 'linear-gradient(180deg, rgba(30, 18, 25, 0.9) 0%, rgba(35, 22, 30, 0.92) 40%, rgba(38, 24, 33, 0.96) 100%)' }}>
           <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginBottom: 16, flexWrap: 'wrap' }}>
-            <span className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', color: '#A07A92', padding: '6px 10px', border: '1px solid rgba(166,106,133,0.2)', borderRadius: 999, background: 'rgba(255,249,252,0.7)' }}>{CODE_GEASS.pairTop}</span>
+            <span className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', color: '#A07A92', padding: '6px 10px', border: '1px solid rgba(244,184,210,0.2)', borderRadius: 999, background: 'rgba(255,249,252,0.7)' }}>{CODE_GEASS.pairTop}</span>
           </div>
 
           {/* Chessboard */}
-          <div style={{ width: 'min(100%, 320px)', margin: '0 auto 18px', padding: 10, background: '#F3E8F0', borderRadius: 8, border: '1px solid rgba(166,106,133,0.2)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.5)' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gridTemplateRows: 'repeat(4, 1fr)', aspectRatio: '1 / 1', border: '1px solid rgba(166,106,133,0.25)', borderRadius: 2, overflow: 'hidden', position: 'relative' }}>
+          <div style={{ width: 'min(100%, 320px)', margin: '0 auto 18px', padding: 10, background: '#2A1822', borderRadius: 8, border: '1px solid rgba(244,184,210,0.2)', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.5)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gridTemplateRows: 'repeat(4, 1fr)', aspectRatio: '1 / 1', border: '1px solid rgba(244,184,210,0.22)', borderRadius: 2, overflow: 'hidden', position: 'relative' }}>
               {Array.from({ length: 16 }).map((_, i) => {
                 const row = Math.floor(i / 4);
                 const col = i % 4;
@@ -94,8 +94,8 @@ export default function CodeGeass({ onNext }) {
                     key={i}
                     aria-hidden="true"
                     style={{
-                      background: dark ? '#DCC2D3' : '#F9F1F6',
-                      boxShadow: dark ? 'inset 0 0 0 1px rgba(166,106,133,0.06)' : 'inset 0 0 0 1px rgba(255,255,255,0.5)',
+                      background: dark ? '#7A5A6C' : '#1E1219',
+                      boxShadow: dark ? 'inset 0 0 0 1px rgba(244,184,210,0.08)' : 'inset 0 0 0 1px rgba(255,255,255,0.5)',
                     }}
                   />
                 );
@@ -121,28 +121,28 @@ export default function CodeGeass({ onNext }) {
               </motion.div>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, padding: '0 4px' }}>
-              <span className="mono" style={{ fontSize: 9, color: '#A9899A', letterSpacing: '0.08em' }}>black king</span>
-              <span className="mono" style={{ fontSize: 9, color: '#A9899A', letterSpacing: '0.08em' }}>white queen</span>
+              <span className="mono" style={{ fontSize: 9, color: '#D6B8C8', letterSpacing: '0.08em' }}>black king</span>
+              <span className="mono" style={{ fontSize: 9, color: '#D6B8C8', letterSpacing: '0.08em' }}>white queen</span>
             </div>
           </div>
 
           <div style={{ textAlign: 'center', marginBottom: 16 }}>
-            <p className="mono" style={{ fontSize: 12, letterSpacing: '0.18em', color: '#8E6A80', marginBottom: 6 }}>{CODE_GEASS.pairTop}</p>
-            <p className="mono" style={{ fontSize: 11, letterSpacing: '0.16em', color: '#B0889B' }}>{CODE_GEASS.pairBottom}</p>
+            <p className="mono" style={{ fontSize: 12, letterSpacing: '0.18em', color: '#E8C9D8', marginBottom: 6 }}>{CODE_GEASS.pairTop}</p>
+            <p className="mono" style={{ fontSize: 11, letterSpacing: '0.16em', color: '#DAB8CA' }}>{CODE_GEASS.pairBottom}</p>
           </div>
 
           <div className="soft-card" style={{ padding: '14px 16px', marginBottom: 16, background: 'rgba(255,249,252,0.85)', minHeight: 62, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <p className="hand" style={{ fontSize: 24, color: '#8A5E74', textAlign: 'center', lineHeight: 1.4 }} aria-live="polite">
+            <p className="hand" style={{ fontSize: 24, color: '#F0D2E0', textAlign: 'center', lineHeight: 1.4 }} aria-live="polite">
               {message}
             </p>
           </div>
 
-          <p className="serif" style={{ fontSize: 19, lineHeight: 1.85, color: '#6A4D5D', textAlign: 'center', whiteSpace: 'pre-line' }}>
+          <p className="serif" style={{ fontSize: 19, lineHeight: 1.85, color: '#EBD6E1', textAlign: 'center', whiteSpace: 'pre-line' }}>
             {CODE_GEASS.body}
           </p>
 
-          <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px dashed rgba(232,160,191,0.28)' }}>
-            <p className="mono" style={{ fontSize: 9, letterSpacing: '0.1em', color: '#B79AAC', textAlign: 'center', marginBottom: 10 }}>
+          <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px dashed rgba(244,184,210,0.24)' }}>
+            <p className="mono" style={{ fontSize: 9, letterSpacing: '0.1em', color: '#D2B2C3', textAlign: 'center', marginBottom: 10 }}>
               optional keepsakes (add your own images)
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -154,7 +154,7 @@ export default function CodeGeass({ onNext }) {
                   fallbackNote="Lelouch"
                   style={{ borderRadius: 8 }}
                 />
-                <p className="mono" style={{ fontSize: 9, color: '#A9899A', textAlign: 'center', marginTop: 8, letterSpacing: '0.08em' }}>LELOUCH</p>
+                <p className="mono" style={{ fontSize: 9, color: '#D6B8C8', textAlign: 'center', marginTop: 8, letterSpacing: '0.08em' }}>LELOUCH</p>
               </div>
               <div>
                 <PhotoFrame
@@ -164,7 +164,7 @@ export default function CodeGeass({ onNext }) {
                   fallbackNote="C.C."
                   style={{ borderRadius: 8 }}
                 />
-                <p className="mono" style={{ fontSize: 9, color: '#A9899A', textAlign: 'center', marginTop: 8, letterSpacing: '0.08em' }}>C.C.</p>
+                <p className="mono" style={{ fontSize: 9, color: '#D6B8C8', textAlign: 'center', marginTop: 8, letterSpacing: '0.08em' }}>C.C.</p>
               </div>
             </div>
           </div>
@@ -172,15 +172,16 @@ export default function CodeGeass({ onNext }) {
 
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 10, marginBottom: 10 }}>
           <Bunny state="curious" size="sm" />
-          <p className="hand" style={{ fontSize: 20, color: '#A06A84', paddingBottom: 8 }}>every universe, still you.</p>
+          <p className="hand" style={{ fontSize: 20, color: '#F0C9DB', paddingBottom: 8 }}>every universe, still you.</p>
         </div>
 
-        <Divider symbol="✦" />
+        <Divider symbol="âœ¦" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          next memory <span aria-hidden="true">♡</span>
+          next memory <span aria-hidden="true">â™¡</span>
         </button>
       </div>
     </section>
   );
 }
+

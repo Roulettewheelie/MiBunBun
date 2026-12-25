@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 
@@ -50,7 +50,7 @@ function TreeArt({ stage }) {
         letterSpacing: '0.02em',
         textAlign: 'center',
         userSelect: 'none',
-        color: '#D2A0B8',
+        color: '#E7C2D5',
         minHeight: '14em',
       }}
     >
@@ -113,21 +113,21 @@ function Present({ onOpen, opened }) {
           <motion.div
             animate={opened ? { y: -42, rotate: -12, x: 10, opacity: 0.9 } : { y: 0, rotate: 0, x: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            style={{ position: 'absolute', left: 10, top: 20, width: 120, height: 28, background: 'linear-gradient(180deg, #F6DDE8, #F0CCD9)', border: '1px solid #D8AFC3', borderRadius: '6px 6px 3px 3px', zIndex: 3, boxShadow: '0 4px 8px rgba(166,106,133,0.10)' }}
+            style={{ position: 'absolute', left: 10, top: 20, width: 120, height: 28, background: 'linear-gradient(180deg, #5A3146, #3E2031)', border: '1px solid rgba(244,184,210,0.28)', borderRadius: '6px 6px 3px 3px', zIndex: 3, boxShadow: '0 4px 8px rgba(0,0,0,0.24)' }}
           >
-            <div style={{ position: 'absolute', left: '50%', top: -2, transform: 'translateX(-50%)', width: 16, height: 32, background: '#FFF6FA', borderLeft: '1px solid #E8C9D7', borderRight: '1px solid #E8C9D7' }} />
+            <div style={{ position: 'absolute', left: '50%', top: -2, transform: 'translateX(-50%)', width: 16, height: 32, background: 'rgba(255,240,246,0.12)', borderLeft: '1px solid rgba(244,184,210,0.25)', borderRight: '1px solid rgba(244,184,210,0.25)' }} />
             <div style={{ position: 'absolute', left: '50%', top: -10, transform: 'translateX(-50%)', width: 34, height: 16 }}>
-              <span style={{ position: 'absolute', left: 0, top: 4, width: 16, height: 10, border: '1px solid #E6C5D5', borderRadius: '10px 10px 2px 10px', background: '#FFF6FA', transform: 'rotate(-15deg)' }} />
-              <span style={{ position: 'absolute', right: 0, top: 4, width: 16, height: 10, border: '1px solid #E6C5D5', borderRadius: '10px 10px 10px 2px', background: '#FFF6FA', transform: 'rotate(15deg)' }} />
+              <span style={{ position: 'absolute', left: 0, top: 4, width: 16, height: 10, border: '1px solid rgba(244,184,210,0.25)', borderRadius: '10px 10px 2px 10px', background: 'rgba(255,240,246,0.12)', transform: 'rotate(-15deg)' }} />
+              <span style={{ position: 'absolute', right: 0, top: 4, width: 16, height: 10, border: '1px solid rgba(244,184,210,0.25)', borderRadius: '10px 10px 10px 2px', background: 'rgba(255,240,246,0.12)', transform: 'rotate(15deg)' }} />
             </div>
           </motion.div>
           {/* box */}
-          <div style={{ position: 'absolute', left: 14, top: 44, width: 112, height: 68, background: 'linear-gradient(180deg, #F7E3EB, #F2D2E0)', border: '1px solid #D8AFC3', borderRadius: '3px 3px 8px 8px', boxShadow: '0 10px 18px rgba(166,106,133,0.12)' }}>
-            <div style={{ position: 'absolute', left: '50%', top: 0, transform: 'translateX(-50%)', width: 16, height: '100%', background: '#FFF6FA', borderLeft: '1px solid #E8C9D7', borderRight: '1px solid #E8C9D7' }} />
-            <div style={{ position: 'absolute', left: 8, bottom: 8, width: 24, height: 20, background: '#FFF9FC', border: '1px solid #E8C9D7', borderRadius: 2, transform: 'rotate(-4deg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: '"Caveat", cursive', fontSize: 14, color: '#C27A9A', lineHeight: 1 }}>for you</span>
+          <div style={{ position: 'absolute', left: 14, top: 44, width: 112, height: 68, background: 'linear-gradient(180deg, #4A2A3A, #2F1A27)', border: '1px solid rgba(244,184,210,0.28)', borderRadius: '3px 3px 8px 8px', boxShadow: '0 10px 18px rgba(0,0,0,0.28)' }}>
+            <div style={{ position: 'absolute', left: '50%', top: 0, transform: 'translateX(-50%)', width: 16, height: '100%', background: 'rgba(255,240,246,0.12)', borderLeft: '1px solid rgba(244,184,210,0.25)', borderRight: '1px solid rgba(244,184,210,0.25)' }} />
+            <div style={{ position: 'absolute', left: 8, bottom: 8, width: 24, height: 20, background: 'rgba(40,24,34,0.96)', border: '1px solid rgba(244,184,210,0.22)', borderRadius: 2, transform: 'rotate(-4deg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <span style={{ fontFamily: '"Caveat", cursive', fontSize: 14, color: '#F0BFD5', lineHeight: 1 }}>for you</span>
             </div>
-            <div style={{ position: 'absolute', right: 10, top: 10, color: '#D4A5BC', fontSize: 10 }} aria-hidden="true">♡</div>
+            <div style={{ position: 'absolute', right: 10, top: 10, color: '#E2BFD2', fontSize: 10 }} aria-hidden="true">â™¡</div>
           </div>
 
           {opened && (
@@ -141,7 +141,7 @@ function Present({ onOpen, opened }) {
                   transition={{ duration: 1.4, delay: i * 0.05, ease: 'easeOut' }}
                   style={{ position: 'absolute', color: ['#E8A0BF','#EBCB9A','#D8A7C0','#F0D5E2'][i % 4], fontSize: 14, pointerEvents: 'none' }}
                 >
-                  {['♡','✦','˚','✧','♡','⋆','♡','✦'][i]}
+                  {['â™¡','âœ¦','Ëš','âœ§','â™¡','â‹†','â™¡','âœ¦'][i]}
                 </motion.span>
               ))}
               <motion.div
@@ -156,8 +156,8 @@ function Present({ onOpen, opened }) {
       </motion.button>
 
       {!opened && (
-        <p className="hand" style={{ fontSize: 24, color: '#A06A84', textAlign: 'center' }}>
-          tap the present, baby ♡
+        <p className="hand" style={{ fontSize: 24, color: '#F0D2E0', textAlign: 'center' }}>
+          tap the present, baby â™¡
         </p>
       )}
     </div>
@@ -213,8 +213,8 @@ export default function ChristmasTree({ onNext }) {
         >
           <Bunny state={opened ? 'happy' : 'idle'} size="sm" />
           <div className="soft-card" style={{ padding: '10px 14px', maxWidth: 220 }}>
-            <p className="hand" style={{ fontSize: 20, color: '#8A5E74', lineHeight: 1.3, textAlign: 'center' }}>
-              i found something for you, kyra!! ♡
+            <p className="hand" style={{ fontSize: 20, color: '#F0D2E0', lineHeight: 1.3, textAlign: 'center' }}>
+              i found something for you, kyra!! â™¡
             </p>
           </div>
         </motion.div>
@@ -240,7 +240,7 @@ export default function ChristmasTree({ onNext }) {
               style={{ marginTop: 22 }}
             >
               <button className="btn-pink" onClick={onNext}>
-                <span aria-hidden="true">♡</span> open our memories <span aria-hidden="true">♡</span>
+                <span aria-hidden="true">â™¡</span> open our memories <span aria-hidden="true">â™¡</span>
               </button>
             </motion.div>
           )}
@@ -249,3 +249,5 @@ export default function ChristmasTree({ onNext }) {
     </section>
   );
 }
+
+

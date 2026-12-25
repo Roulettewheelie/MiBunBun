@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { BUNNY_FRAMES } from './bunnyFrames';
 
 /**
- * Bunny sprite renderer.
+ * Bunny sprite renderer. Frames are fixed-width ASCII for stable animation.
  * States: idle, hop, earTwitch, curious, surprised, digging, pulling, pullingFail, falling, happy, celebrating, carryingCarrot, sleeping
  */
 const STATE_FRAMES = {
@@ -80,13 +80,16 @@ export default function Bunny({
       role="img"
       style={{
         margin: 0,
+        display: 'inline-block',
         fontFamily: '"DM Mono", "Courier New", monospace',
         fontSize,
         lineHeight: 1.15,
-        letterSpacing: '0.02em',
+        letterSpacing: '0.01em',
         color: tint,
         whiteSpace: 'pre',
         userSelect: 'none',
+        textAlign: 'left',
+        minWidth: '8ch',
         textShadow: '0 0 18px rgba(240,175,203,0.18), 0 2px 10px rgba(0,0,0,0.5)',
         ...style,
       }}
@@ -109,4 +112,3 @@ export default function Bunny({
 
   return content;
 }
-

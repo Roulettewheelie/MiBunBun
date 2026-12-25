@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -54,7 +54,7 @@ export default function LoveStatistics({ onNext }) {
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', color: '#E6C2D5' }}>LOVE_STATS.log</p>
               <p className="mono" style={{ fontSize: 9, color: '#D5B7C7', marginTop: 4, letterSpacing: '0.06em' }}>historical discord counts</p>
             </div>
-            <span className="mono" aria-hidden="true" style={{ fontSize: 11, color: '#D4A8BE' }}>♡♡♡</span>
+            <span className="mono" aria-hidden="true" style={{ fontSize: 11, color: '#D4A8BE' }}>♡ ✦ ♡</span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -88,7 +88,7 @@ export default function LoveStatistics({ onNext }) {
         </div>
 
         <div style={{ width: '100%', maxWidth: 420, display: 'flex', alignItems: 'flex-end', gap: 12, marginBottom: 16 }}>
-          <Bunny state={phase >= 2 ? 'happy' : 'curious'} size="sm" />
+          <Bunny state={phase >= 2 ? 'celebrating' : 'curious'} size="sm" />
           <div className="soft-card" style={{ padding: '14px 16px', flex: 1 }}>
             <p className="mono" style={{ fontSize: 9, letterSpacing: '0.14em', color: '#D8B3C6', marginBottom: 8 }}>BUNNY CALCULATOR</p>
             <p className="mono" style={{ fontSize: 14, color: '#F0DCE6', marginBottom: 8 }}>
@@ -126,4 +126,3 @@ export default function LoveStatistics({ onNext }) {
     </section>
   );
 }
-

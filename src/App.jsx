@@ -42,44 +42,56 @@ export default function App() {
   const [transitioning, setTransitioning] = useState(false);
   const audioRef = useRef(null);
   const mainRef = useRef(null);
+  const fadeRafRef = useRef(0);
+  const pauseTimerRef = useRef(0);
+  const playSeqRef = useRef(0);
+  const musicOnRef = useRef(false);
+  const busyRef = useRef(false);
 
   const chapterName = CHAPTERS[chapter];
+  musicOnRef.current = musicOn;
 
   const goNext = useCallback(() => {
+    // Ignore extra taps while the chapter is still exiting, so a double-tap
+    // can never skip a memory.
+    if (busyRef.current) return;
+    busyRef.current = true;
     setTransitioning(true);
     window.setTimeout(() => {
       setChapter((c) => Math.min(c + 1, CHAPTERS.length - 1));
       setTransitioning(false);
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      // Safety net in case the exit animation callback never fires.
+      window.setTimeout(() => { busyRef.current = false; }, 900);
     }, reduce ? 0 : 250);
   }, [reduce]);
 
-  const goTo = useCallback((name) => {
-    const idx = CHAPTERS.indexOf(name);
-    if (idx >= 0) {
-      setChapter(idx);
-      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    }
-  }, [reduce]);
+  // Always land at the top of the new chapter (instantly, even though the
+  // page uses smooth scrolling for in-page anchors).
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  }, [chapterName]);
 
   const replay = useCallback(() => {
     setUnlocked(false);
+    busyRef.current = false;
     setChapter(0);
+    if (pauseTimerRef.current) {
+      window.clearTimeout(pauseTimerRef.current);
+      pauseTimerRef.current = 0;
+    }
     // Keep music preference, but restart from the beginning.
     const audio = audioRef.current;
-    if (audio) {
-      audio.currentTime = 0;
-      if (musicOn && musicAvailable) {
-        const p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => { audio.volume = 0.55; }).catch(() => {});
-        }
-      } else {
-        audio.pause();
-      }
+    if (!audio) return;
+    try { audio.currentTime = 0; } catch { /* ignore */ }
+    if (musicOnRef.current && musicAvailable) {
+      const p = audio.play();
+      if (p && typeof p.then === 'function') p.catch(() => {});
+    } else {
+      audio.pause();
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [musicOn, musicAvailable]);
+  }, [musicAvailable]);
 
   // Audio setup
   useEffect(() => {
@@ -95,6 +107,11 @@ export default function App() {
     audio.addEventListener('error', onError);
 
     return () => {
+      if (fadeRafRef.current) cancelAnimationFrame(fadeRafRef.current);
+      if (pauseTimerRef.current) window.clearTimeout(pauseTimerRef.current);
+      fadeRafRef.current = 0;
+      pauseTimerRef.current = 0;
+      playSeqRef.current += 1;
       audio.pause();
       audio.src = '';
       audio.removeEventListener('canplaythrough', onCanPlay);
@@ -102,42 +119,77 @@ export default function App() {
     };
   }, []);
 
-  // Fade volume helper
+  // Fade volume helper (cancels any fade that is already running so rapid
+  // toggles can't fight over the volume).
   const fadeTo = useCallback((target, ms = 1200) => {
     const audio = audioRef.current;
     if (!audio) return;
+    if (fadeRafRef.current) cancelAnimationFrame(fadeRafRef.current);
     const start = audio.volume;
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    if (ms <= 0) {
+      audio.volume = clamp(target);
+      fadeRafRef.current = 0;
+      return;
+    }
     const startTime = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - startTime) / ms);
-      audio.volume = start + (target - start) * t;
-      if (t < 1) requestAnimationFrame(step);
+      audio.volume = clamp(start + (target - start) * t);
+      if (t < 1) {
+        fadeRafRef.current = requestAnimationFrame(step);
+      } else {
+        fadeRafRef.current = 0;
+      }
     };
-    requestAnimationFrame(step);
+    fadeRafRef.current = requestAnimationFrame(step);
   }, []);
 
   // Handle play/pause when musicOn changes
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio || !musicAvailable) return;
+    if (!audio || !musicAvailable) return undefined;
+    const seq = playSeqRef.current + 1;
+    playSeqRef.current = seq;
+    if (pauseTimerRef.current) {
+      window.clearTimeout(pauseTimerRef.current);
+      pauseTimerRef.current = 0;
+    }
     if (musicOn) {
-      const playPromise = audio.play();
+      let playPromise;
+      try {
+        playPromise = audio.play();
+      } catch {
+        setMusicOn(false);
+        return undefined;
+      }
       if (playPromise && typeof playPromise.then === 'function') {
-        playPromise.then(() => fadeTo(0.55, 1400)).catch(() => {
-          // autoplay blocked or missing; keep toggle state but don't crash
+        playPromise.then(() => {
+          if (seq !== playSeqRef.current) return;
+          fadeTo(0.55, 1400);
+        }).catch(() => {
+          // autoplay blocked or missing; only react if this is still the latest request
+          if (seq !== playSeqRef.current) return;
           setMusicOn(false);
         });
+      } else {
+        fadeTo(0.55, 1400);
       }
     } else {
-      fadeTo(0, 400);
-      window.setTimeout(() => { if (audioRef.current && !musicOn) audioRef.current.pause(); }, 450);
+      fadeTo(0, 300);
+      pauseTimerRef.current = window.setTimeout(() => {
+        pauseTimerRef.current = 0;
+        if (seq === playSeqRef.current && !musicOnRef.current && audioRef.current) {
+          audioRef.current.pause();
+        }
+      }, 330);
     }
+    return undefined;
   }, [musicOn, musicAvailable, fadeTo]);
 
   const handleUnlock = useCallback(() => {
     setUnlocked(true);
-    // Start music on unlock (user gesture happened). Respect "muted" preference by only turning on if not explicitly off before? 
-    // We default to off; unlock is a good moment to start.
+    // Start music on unlock (user gesture happened).
     if (musicAvailable) {
       setMusicOn(true);
     }
@@ -172,7 +224,13 @@ export default function App() {
         />
       )}
 
-      <AnimatePresence mode="wait">
+      <AnimatePresence
+        mode="wait"
+        onExitComplete={() => {
+          // The old chapter is fully gone and the next one has mounted.
+          busyRef.current = false;
+        }}
+      >
         <motion.main
           key={chapterName}
           variants={pageVariants}
@@ -183,7 +241,7 @@ export default function App() {
         >
           {chapterName === 'intro' && <Intro onNext={goNext} />}
           {chapterName === 'password' && <PasswordPuzzle onUnlock={handleUnlock} />}
-          {chapterName === 'christmas' && <ChristmasTree onNext={goNext} musicOn={musicOn} />}
+          {chapterName === 'christmas' && <ChristmasTree onNext={goNext} />}
           {chapterName === 'nails' && <NailsMemory onNext={goNext} />}
           {chapterName === 'photos' && <PhotoMemories onNext={goNext} />}
           {chapterName === 'stats' && <LoveStatistics onNext={goNext} />}

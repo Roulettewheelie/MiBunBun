@@ -96,8 +96,11 @@ export function validateAnniversaryDate(input) {
   }
 
   // 3) textual month formats
-  // Remove ordinal suffixes from numbers like 4th
-  const deOrdinal = cleaned.replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, '$1');
+  // Remove ordinal suffixes from numbers like 4th, and stray dots on month
+  // abbreviations like "nov."
+  const deOrdinal = cleaned
+    .replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, '$1')
+    .replace(/\b([a-z]{3,9})\./g, '$1');
   // "november 4 2026" / "nov 4 2026"
   const mdy = deOrdinal.match(/^([a-z]+)\s+(\d{1,2})\s+(\d{2,4})$/);
   if (mdy) {

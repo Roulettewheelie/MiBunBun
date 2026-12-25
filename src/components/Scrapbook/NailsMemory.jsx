@@ -67,6 +67,7 @@ export default function NailsMemory({ onNext }) {
           >
             {/* front */}
             <div
+              aria-hidden={flipped}
               style={{
                 position: flipped ? 'absolute' : 'relative',
                 inset: 0,
@@ -97,6 +98,7 @@ export default function NailsMemory({ onNext }) {
 
             {/* back */}
             <div
+              aria-hidden={!flipped}
               style={{
                 position: flipped ? 'relative' : 'absolute',
                 inset: 0,

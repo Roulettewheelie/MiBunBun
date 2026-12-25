@@ -98,7 +98,7 @@ export default function Finale({ onReplay }) {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: showDetails ? 1 : 0, y: showDetails ? 0 : 10 }}
             transition={{ duration: reduce ? 0.01 : 0.7 }}
-            style={{ width: '100%', maxWidth: 360 }}
+            style={{ width: '100%', maxWidth: 360, visibility: showDetails ? 'visible' : 'hidden' }}
           >
             <div className="paper-card" style={{ padding: '20px 20px 18px', textAlign: 'left', marginBottom: 20 }}>
               <p className="mono" style={{ fontSize: 9, letterSpacing: '0.16em', color: '#DAB8CA', marginBottom: 14, textAlign: 'center' }}>DELIVERY RECEIPT</p>

@@ -151,7 +151,9 @@ function TreeArt({ stage }) {
 
       <motion.pre
         className="mono"
-        animate={reduce ? {} : { rotateZ: [-0.35, 0.35, -0.35], y: [0, -3, 0] }}
+        // rotateX is set here (not just inline) so the animated rotateZ / y
+        // values don't replace the inline transform and flatten the 3D tilt.
+        animate={reduce ? { rotateX: 10 } : { rotateX: 10, rotateZ: [-0.35, 0.35, -0.35], y: [0, -3, 0] }}
         transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
         style={{
           margin: 0,

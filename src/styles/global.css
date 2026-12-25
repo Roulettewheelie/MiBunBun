@@ -403,48 +403,6 @@ ul { list-style: none; margin: 0; padding: 0; }
   position: relative;
   width: 100%;
   border-radius: 28px;
-  background: linear-gradient(180deg, rgba(48, 28, 40, 0.72) 0%, rgba(18, 10, 15, 0.72) 100%);
-  border: 1px solid rgba(244,184,210,0.16);
-  box-shadow: 0 24px 60px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.05);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  overflow: hidden;
-}
-.scene-stage::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(120% 80% at 50% 0%, rgba(255, 190, 220, 0.10) 0%, transparent 55%);
-  pointer-events: none;
-}
-.glow-text {
-  text-shadow: 0 0 24px rgba(240, 175, 203, 0.18);
-}
-/* Ambient scene depth */
-.ambient-orb {
-  position: fixed;
-  border-radius: 999px;
-  filter: blur(10px);
-  pointer-events: none;
-  z-index: 0;
-}
-.ambient-orb.a {
-  width: 260px; height: 260px; left: -60px; top: 8%;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 170, 210, 0.28), rgba(255, 120, 180, 0.04) 65%, transparent 72%);
-}
-.ambient-orb.b {
-  width: 320px; height: 320px; right: -80px; top: 38%;
-  background: radial-gradient(circle at 30% 30%, rgba(255, 210, 230, 0.16), rgba(255, 120, 180, 0.03) 65%, transparent 72%);
-}
-.ambient-orb.c {
-  width: 260px; height: 260px; left: 20%; bottom: -70px;
-  background: radial-gradient(circle at 30% 30%, rgba(232, 120, 170, 0.18), rgba(255, 120, 180, 0.03) 65%, transparent 72%);
-}
-
-.scene-stage {
-  position: relative;
-  width: 100%;
-  border-radius: 28px;
   background:
     linear-gradient(180deg, rgba(62, 35, 51, 0.82) 0%, rgba(18, 10, 15, 0.82) 100%);
   border: 1px solid rgba(244,184,210,0.16);
@@ -520,4 +478,11 @@ ul { list-style: none; margin: 0; padding: 0; }
 }
 .input-glow:focus {
   box-shadow: 0 0 0 3px rgba(244,184,210,0.12), 0 10px 24px rgba(0,0,0,0.25);
+}
+
+/* Fluid size for headlines with a long unbreakable word (e.g. filenames),
+   so they always fit narrow screens instead of being clipped. */
+.chapter-heading.chapter-heading--long {
+  font-size: clamp(20px, 6.3vw, 44px);
+  overflow-wrap: anywhere;
 }

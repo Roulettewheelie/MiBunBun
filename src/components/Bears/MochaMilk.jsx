@@ -14,7 +14,7 @@ function GifFrame({ src, alt }) {
         aspectRatio: '1 / 1',
         borderRadius: 14,
         overflow: 'hidden',
-        background: 'linear-gradient(180deg, rgba(44, 27, 37, 0.92) 0%, #F6E6EE 100%)',
+        background: 'linear-gradient(180deg, rgba(44, 27, 37, 0.92) 0%, #24131D 100%)',
         border: '1px solid rgba(244,184,210,0.18)',
         position: 'relative',
       }}

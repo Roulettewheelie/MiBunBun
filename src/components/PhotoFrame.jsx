@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function PhotoFrame({
   src,
@@ -12,6 +12,11 @@ export default function PhotoFrame({
 }) {
   const [broken, setBroken] = useState(false);
   const fileName = src ? src.split('/').pop() : 'photo';
+
+  // If the component is reused with a different image, give the new one a chance.
+  useEffect(() => {
+    setBroken(false);
+  }, [src]);
 
   return (
     <div

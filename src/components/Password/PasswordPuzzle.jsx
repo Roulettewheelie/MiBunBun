@@ -15,6 +15,11 @@ export default function PasswordPuzzle({ onUnlock }) {
   const inputRef = useRef(null);
   const timers = useRef([]);
 
+  const clearTimers = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+
   const schedule = (fn, ms) => {
     const id = window.setTimeout(fn, ms);
     timers.current.push(id);
@@ -22,7 +27,10 @@ export default function PasswordPuzzle({ onUnlock }) {
   };
 
   useEffect(() => {
-    return () => timers.current.forEach(clearTimeout);
+    return () => {
+      timers.current.forEach(clearTimeout);
+      timers.current = [];
+    };
   }, []);
 
   useEffect(() => {
@@ -39,6 +47,11 @@ export default function PasswordPuzzle({ onUnlock }) {
   const submit = (e) => {
     e.preventDefault();
     if (status === 'correct' || status === 'unlocking') return;
+
+    // Drop any bunny animations still queued from an earlier attempt, so they
+    // can't override the state of this new attempt (e.g. a late "curious"
+    // frame interrupting the happy/success sequence).
+    clearTimers();
 
     const result = validateAnniversaryDate(value);
     if (result.ok) {

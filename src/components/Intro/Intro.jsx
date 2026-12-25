@@ -2,35 +2,22 @@ import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 
-const LINES = [
-  { text: 'psst...', delay: 1800 },
-  { text: 'someone made something for you.', delay: 3200 },
-];
+const LINES = ['psst...', 'someone made something for you.'];
 
 export default function Intro({ onNext }) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState(0); // 0 entering, 1 lines, 2 noticed, 3 ready
   const [lineIndex, setLineIndex] = useState(-1);
-  const [bunnyState, setBunnyState] = useState('idle');
 
   useEffect(() => {
     const timers = [];
     const t = (fn, ms) => { const id = window.setTimeout(fn, ms); timers.push(id); };
 
-    t(() => setPhase(1), reduce ? 0 : 900);
-    t(() => { setLineIndex(0); }, reduce ? 0 : 1600);
-    t(() => { setLineIndex(1); }, reduce ? 0 : 3400);
-    t(() => {
-      setBunnyState('curious');
-      setPhase(2);
-    }, reduce ? 0 : 5600);
-    t(() => {
-      setBunnyState('surprised');
-      setPhase(3);
-    }, reduce ? 0 : 7000);
-    t(() => {
-      setBunnyState('happy');
-    }, reduce ? 0 : 7800);
+    t(() => setPhase(1), reduce ? 0 : 600);
+    t(() => { setLineIndex(0); }, reduce ? 0 : 1000);
+    t(() => { setLineIndex(1); }, reduce ? 0 : 2200);
+    t(() => { setPhase(2); }, reduce ? 0 : 3600);
+    t(() => { setPhase(3); }, reduce ? 0 : 4600);
 
     return () => timers.forEach(clearTimeout);
   }, [reduce]);
@@ -47,7 +34,7 @@ export default function Intro({ onNext }) {
         <div style={{ minHeight: 120, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: 10, marginBottom: 28 }}>
           {LINES.map((line, i) => (
             <motion.p
-              key={line.text}
+              key={line}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: lineIndex >= i ? 1 : 0, y: lineIndex >= i ? 0 : 8 }}
               transition={{ duration: reduce ? 0.01 : 0.7, ease: 'easeOut' }}
@@ -60,7 +47,7 @@ export default function Intro({ onNext }) {
                 textWrap: 'balance',
               }}
             >
-              {line.text}
+              {line}
             </motion.p>
           ))}
         </div>
@@ -96,7 +83,7 @@ export default function Intro({ onNext }) {
             }}
             style={{ position: 'relative', zIndex: 2, marginBottom: 26 }}
           >
-            {phase >= 2 && phase < 4 && (
+            {phase === 2 && (
               <motion.div
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -109,19 +96,26 @@ export default function Intro({ onNext }) {
           </motion.div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: phase >= 3 ? 1 : 0, y: phase >= 3 ? 0 : 8 }}
-          transition={{ duration: reduce ? 0.01 : 0.6 }}
-          style={{ marginTop: 26, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}
-        >
-          <p className="hand" style={{ fontSize: 22, color: '#F0C9DB' }}>
-            the bunny found something...
-          </p>
-          <button className="btn-pink" onClick={onNext} aria-label="Follow the bunny">
-            <span aria-hidden="true">♡</span> come see <span aria-hidden="true">♡</span>
-          </button>
-        </motion.div>
+        {/* Reserve the space so the layout doesn't jump, but only put the
+            button in the DOM once it is actually visible (no invisible
+            focusable/clickable control during the opening animation). */}
+        <div style={{ marginTop: 26, minHeight: 112, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', width: '100%' }}>
+          {phase >= 3 && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: reduce ? 0.01 : 0.6 }}
+              style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}
+            >
+              <p className="hand" style={{ fontSize: 22, color: '#F0C9DB' }}>
+                the bunny found something...
+              </p>
+              <button type="button" className="btn-pink" onClick={onNext} aria-label="Follow the bunny">
+                <span aria-hidden="true">♡</span> come see <span aria-hidden="true">♡</span>
+              </button>
+            </motion.div>
+          )}
+        </div>
       </div>
     </section>
   );

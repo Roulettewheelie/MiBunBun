@@ -71,10 +71,20 @@ export function Divider({ symbol = '♡' }) {
 }
 
 export function SectionHeading({ label, title, note }) {
+  // Long unbreakable titles (like "LOVE_COMPATIBILITY.exe") would overflow and
+  // get clipped on narrow phones, so they get a fluid font size that fits.
+  const hasLongWord = typeof title === 'string' && title.split(/\s+/).some((word) => word.length > 13);
   return (
     <div style={{ textAlign: 'center', marginBottom: 22, width: '100%' }}>
       {label && <p className="chapter-title" style={{ marginBottom: 8 }}>{label}</p>}
-      {title && <h2 className="chapter-heading" style={{ marginBottom: note ? 10 : 0 }}>{title}</h2>}
+      {title && (
+        <h2
+          className={`chapter-heading${hasLongWord ? ' chapter-heading--long' : ''}`}
+          style={{ marginBottom: note ? 10 : 0 }}
+        >
+          {title}
+        </h2>
+      )}
       {note && <p className="hand" style={{ color: '#F0C9DB', fontSize: 20, lineHeight: 1.4 }}>{note}</p>}
     </div>
   );

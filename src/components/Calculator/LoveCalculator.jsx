@@ -7,17 +7,22 @@ import { LOVE_CALC_STEPS, LOVE_WARNINGS } from '../../data/memories';
 function useTweenNumber(target, { duration = 450, enabled = true }) {
   const reduce = useReducedMotion();
   const [value, setValue] = useState(0);
-  const fromRef = useRef(0);
+  // Track the value that is currently on screen (not just the last finished
+  // target) so a new target continues from where the number is right now.
+  // Otherwise every fast step restarts from the previous step's target and the
+  // counter visibly jumps backwards.
+  const currentRef = useRef(0);
   const rafRef = useRef(0);
 
   useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
   useEffect(() => {
     if (!enabled) return;
-    const from = fromRef.current;
+    const from = currentRef.current;
     const to = target;
     if (reduce || duration <= 0 || from === to) {
-      fromRef.current = to;
+      cancelAnimationFrame(rafRef.current);
+      currentRef.current = to;
       setValue(to);
       return;
     }
@@ -25,10 +30,10 @@ function useTweenNumber(target, { duration = 450, enabled = true }) {
     const tick = (now) => {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      const next = Math.round(from + (to - from) * eased);
-      setValue(next);
+      const next = from + (to - from) * eased;
+      currentRef.current = t >= 1 ? to : next;
+      setValue(t >= 1 ? to : Math.round(next));
       if (t < 1) rafRef.current = requestAnimationFrame(tick);
-      else fromRef.current = to;
     };
     cancelAnimationFrame(rafRef.current);
     rafRef.current = requestAnimationFrame(tick);
@@ -126,8 +131,6 @@ export default function LoveCalculator({ onNext }) {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   const start = () => {
-    if (phase !== 'idle' && phase !== 'result') return;
-    // allow replay of the moment if user taps again after result? keep simple: only from idle
     if (phase !== 'idle') return;
     setPhase('running');
     setBunnyState('curious');
@@ -210,15 +213,15 @@ export default function LoveCalculator({ onNext }) {
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 12, marginBottom: 16 }}>
-              <label style={{ display: 'block' }}>
+              <div>
                 <span className="mono" style={{ display: 'block', fontSize: 9, letterSpacing: '0.14em', color: '#DAB8CA', marginBottom: 6 }}>NAME 01</span>
                 <div style={{ minHeight: 48, padding: '12px 14px', borderRadius: 12, background: 'rgba(20, 12, 17, 0.72)', border: '1px solid rgba(244,184,210,0.34)', fontFamily: '"DM Mono", monospace', fontSize: 16, color: '#F8EEF2' }}>Muhsen</div>
-              </label>
+              </div>
               <div aria-hidden="true" style={{ textAlign: 'center', color: '#D4A8BE', fontSize: 14 }}>+</div>
-              <label style={{ display: 'block' }}>
+              <div>
                 <span className="mono" style={{ display: 'block', fontSize: 9, letterSpacing: '0.14em', color: '#DAB8CA', marginBottom: 6 }}>NAME 02</span>
                 <div style={{ minHeight: 48, padding: '12px 14px', borderRadius: 12, background: 'rgba(20, 12, 17, 0.72)', border: '1px solid rgba(244,184,210,0.34)', fontFamily: '"DM Mono", monospace', fontSize: 16, color: '#F8EEF2' }}>Zakyra</div>
-              </label>
+              </div>
             </div>
 
             <button

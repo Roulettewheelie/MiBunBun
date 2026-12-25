@@ -113,7 +113,7 @@ export default function CodeGeass({ onNext }) {
             <div>
               <PhotoFrame
                 src={CODE_GEASS.lelouchImage}
-                alt="A user-provided image representing Lelouch"
+                alt="Lelouch from Code Geass"
                 aspect="4 / 5"
                 style={{ borderRadius: 10, border: '1px solid rgba(244,184,210,0.2)', boxShadow: '0 14px 30px rgba(0,0,0,0.28)' }}
               />
@@ -124,7 +124,7 @@ export default function CodeGeass({ onNext }) {
             <div>
               <PhotoFrame
                 src={CODE_GEASS.ccImage}
-                alt="A user-provided image representing C.C."
+                alt="C.C. from Code Geass"
                 aspect="4 / 5"
                 style={{ borderRadius: 10, border: '1px solid rgba(244,184,210,0.2)', boxShadow: '0 14px 30px rgba(0,0,0,0.28)' }}
               />

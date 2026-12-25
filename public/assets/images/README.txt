@@ -1,4 +1,4 @@
-﻿Place personal photos here:
+Place personal photos here:
 
 - kyra-nails.png      (the first thing Muhsen saw: nails)  [added]
 - kyra-photo-1.png    (first photo Muhsen fell in love with) [added]

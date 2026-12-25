@@ -1,4 +1,4 @@
-﻿export const SITE = {
+export const SITE = {
   title: 'my forever love.',
   recipient: 'Zakyra',
   sender: 'Muhsen',

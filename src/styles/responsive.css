@@ -1,0 +1,41 @@
+/* Mobile-first responsive refinements */
+
+@media (max-width: 360px) {
+  .screen {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .chapter-heading {
+    font-size: 27px;
+  }
+}
+
+@media (min-width: 640px) {
+  .screen {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+}
+
+@media (min-width: 900px) {
+  .screen-top.scroll-screen {
+    padding-top: calc(40px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Prevent accidental horizontal overflow from pre/art */
+pre, .bunny-ascii {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Make sure tappable controls are comfortable on touch screens */
+button, input {
+  touch-action: manipulation;
+}
+
+/* Safe-area support for fixed music button */
+.music-btn {
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: calc(14px + env(safe-area-inset-right, 0px));
+}

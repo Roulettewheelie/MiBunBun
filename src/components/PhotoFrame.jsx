@@ -1,0 +1,74 @@
+import { useState } from 'react';
+
+export default function PhotoFrame({
+  src,
+  alt,
+  aspect = '4 / 5',
+  style,
+  imgStyle,
+  className = '',
+  fallbackNote,
+  loading = 'lazy',
+}) {
+  const [broken, setBroken] = useState(false);
+  const fileName = src ? src.split('/').pop() : 'photo';
+
+  return (
+    <div
+      className={className}
+      style={{
+        width: '100%',
+        aspectRatio: aspect,
+        overflow: 'hidden',
+        background: '#F8EDF1',
+        borderRadius: 2,
+        border: '1px solid rgba(232,160,191,0.15)',
+        position: 'relative',
+        ...style,
+      }}
+    >
+      {broken || !src ? (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexDirection: 'column',
+            gap: 10,
+            background: 'linear-gradient(180deg, #FBEFF4 0%, #F7E6EC 100%)',
+            color: '#B4879B',
+            padding: 20,
+            textAlign: 'center',
+          }}
+          aria-label={alt}
+          role="img"
+        >
+          <span aria-hidden="true" style={{ fontSize: 22, color: '#D3A8BE' }}>♡</span>
+          <span className="hand" style={{ fontSize: 22, lineHeight: 1.3 }}>
+            {fallbackNote || 'a photo belongs here'}
+          </span>
+          <span className="mono" style={{ fontSize: 9, letterSpacing: '0.08em', opacity: 0.85, wordBreak: 'break-word', maxWidth: 220 }}>
+            add {fileName} to public/assets/images
+          </span>
+        </div>
+      ) : (
+        <img
+          src={src}
+          alt={alt}
+          loading={loading}
+          onError={() => setBroken(true)}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            display: 'block',
+            filter: 'saturate(0.92) contrast(0.98) brightness(1.02)',
+            ...imgStyle,
+          }}
+        />
+      )}
+    </div>
+  );
+}

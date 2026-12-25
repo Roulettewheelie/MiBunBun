@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { Divider } from '../Decor';
@@ -25,9 +25,9 @@ export default function Finale({ onReplay }) {
           style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}
         >
           <div aria-hidden="true" style={{ position: 'relative', width: '100%', height: 40, marginBottom: 10 }}>
-            <span style={{ position: 'absolute', left: '18%', top: 4, color: '#EBC6D8', fontSize: 14 }}>âœ¦</span>
-            <span style={{ position: 'absolute', right: '20%', top: 10, color: '#EBC6D8', fontSize: 12 }}>Ëš</span>
-            <span style={{ position: 'absolute', left: '46%', top: 0, color: '#E8C1D4', fontSize: 10 }}>â‹†</span>
+            <span style={{ position: 'absolute', left: '18%', top: 4, color: '#EBC6D8', fontSize: 14 }}>✦</span>
+            <span style={{ position: 'absolute', right: '20%', top: 10, color: '#EBC6D8', fontSize: 12 }}>˚</span>
+            <span style={{ position: 'absolute', left: '46%', top: 0, color: '#E8C1D4', fontSize: 10 }}>⋆</span>
           </div>
 
           <motion.div
@@ -60,7 +60,7 @@ export default function Finale({ onReplay }) {
                 margin: '0 auto',
               }}
             >
-              <span style={{ fontSize: 28, color: '#F2AFCB', lineHeight: 1 }}>â™¡</span>
+              <span style={{ fontSize: 28, color: '#F2AFCB', lineHeight: 1 }}>♡</span>
             </div>
           </motion.div>
 
@@ -71,7 +71,7 @@ export default function Finale({ onReplay }) {
             transition={{ duration: reduce ? 0.01 : 0.7, delay: reduce ? 0 : 0.45 }}
             style={{ fontSize: 'clamp(14px, 3.8vw, 18px)', letterSpacing: '0.28em', color: '#F0C9DB', marginBottom: 10 }}
           >
-            MUHSEN <span style={{ color: '#F0B7D0' }}>â™¡</span> ZAKYRA
+            MUHSEN <span style={{ color: '#F0B7D0' }}>♡</span> ZAKYRA
           </motion.p>
 
           <motion.p
@@ -81,7 +81,7 @@ export default function Finale({ onReplay }) {
             transition={{ duration: reduce ? 0.01 : 0.7, delay: reduce ? 0 : 0.6 }}
             style={{ fontSize: 'clamp(20px, 5.5vw, 30px)', letterSpacing: '0.12em', color: '#F0DCE6', marginBottom: 14 }}
           >
-            11.04.2026 â†’ âˆž
+            11.04.2026 → ∞
           </motion.p>
 
           <motion.p
@@ -113,18 +113,18 @@ export default function Finale({ onReplay }) {
                 <span className="mono" style={{ fontSize: 12, color: '#F0DCE6' }}>infinite love</span>
 
                 <span className="mono" style={{ fontSize: 10, color: '#D2B2C3', letterSpacing: '0.06em' }}>delivery status</span>
-                <span className="mono" style={{ fontSize: 12, color: '#F2AFCB' }}>forever â™¡</span>
+                <span className="mono" style={{ fontSize: 12, color: '#F2AFCB' }}>forever ♡</span>
               </div>
             </div>
 
             <p className="hand" style={{ fontSize: 30, color: '#F0BFD5', lineHeight: 1.4, marginBottom: 20, textAlign: 'center', textWrap: 'balance' }}>
-              merry christmas, my baby wifebun â™¡
+              merry christmas, my baby wifebun ♡
             </p>
 
-            <Divider symbol="âœ¦" />
+            <Divider symbol="✦" />
 
             <button type="button" className="btn-pink" onClick={onReplay} style={{ marginTop: 10 }}>
-              <span aria-hidden="true">â™¡</span> REPLAY OUR STORY <span aria-hidden="true">â™¡</span>
+              <span aria-hidden="true">♡</span> REPLAY OUR STORY <span aria-hidden="true">♡</span>
             </button>
 
             <p className="mono" style={{ marginTop: 18, fontSize: 9, color: '#D0B1C2', letterSpacing: '0.08em' }}>

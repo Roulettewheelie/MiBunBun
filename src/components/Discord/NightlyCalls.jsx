@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -82,7 +82,7 @@ export default function NightlyCalls({ onNext }) {
                   animation: reduce ? 'none' : `twinkle ${3.2 + (i % 3)}s ease-in-out ${s.delay}s infinite`,
                 }}
               >
-                {i % 3 === 0 ? 'âœ¦' : 'Ëš'}
+                {i % 3 === 0 ? '✦' : '˚'}
               </span>
             ))}
 
@@ -173,10 +173,10 @@ export default function NightlyCalls({ onNext }) {
           <p className="hand" style={{ fontSize: 20, color: '#F0C9DB', paddingBottom: 8 }}>goodnight calls are my favorite.</p>
         </div>
 
-        <Divider symbol="Ëš" />
+        <Divider symbol="˚" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          next memory <span aria-hidden="true">â™¡</span>
+          next memory <span aria-hidden="true">♡</span>
         </button>
       </div>
     </section>

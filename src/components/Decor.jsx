@@ -1,6 +1,6 @@
-﻿import { useMemo } from 'react';
+import { useMemo } from 'react';
 
-const SYMBOLS = ['â™¡', 'âœ¦', 'Ëš', 'â‹†', 'âœ§', 'âŠ¹', 'Ë–', 'â€'];
+const SYMBOLS = ['♡', '✦', '˚', '⋆', '✧', '⊙', '˖', '❀'];
 
 export function FloatingField({ count = 14, seed = 1, opacity = 0.35 }) {
   const items = useMemo(() => {
@@ -66,7 +66,7 @@ export function CornerTag({ children, style }) {
   );
 }
 
-export function Divider({ symbol = 'â™¡' }) {
+export function Divider({ symbol = '♡' }) {
   return <div className="divider" aria-hidden="true"><span>{symbol}</span></div>;
 }
 

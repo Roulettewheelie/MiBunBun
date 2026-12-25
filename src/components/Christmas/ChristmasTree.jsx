@@ -1,95 +1,143 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 
-function TreeArt({ stage }) {
-  // stage 0 trunk, 1 branches, 2 decor, 3 lights, 4 star
-  const rows = [
-    '          *          ',
-    '         /|\\         ',
-    '        /*|*\\        ',
-    '       /*/|\\*\\       ',
-    '      /*/o|o\\*\\      ',
-    '     /*/o/|\\o\\*\\     ',
-    '    /*/o/o|o\\o\\*\\    ',
-    '   /*/o/o/|\\o\\o\\*\\   ',
-    '  /*/o/o/o|o\\o\\o\\*\\  ',
-    ' /*/o/o/o/|\\o\\o\\o\\*\\ ',
-    '/_________|_________\\',
-    '          |||          ',
-    '          |||          ',
-    '        .----- .       ',
+const TREE_ROWS = [
+  "                  *                  ",
+  "                 /.\\                 ",
+  "                /..'\\                ",
+  "                /'.'.\\               ",
+  "               /.''.'\\               ",
+  "               /.'.'.\\               ",
+  "        \"'\"'\".  /.'.'.\\  .\"'\"'\"        ",
+  "              /.'.'.''.'\\              ",
+  "              /'.''.'.'.\\              ",
+  "       \"'\"'\".  /.'.'.'.'.\\  .\"'\"'\"       ",
+  "             /.''.'.''.'.\\             ",
+  "             /'.'.'.'.'.\\             ",
+  "     \"'\"'\"''/.'.''.'.''.'.\\''\"'\"'\"     ",
+  "            /.'.'.''.'.'.'.\\            ",
+  "            /'.''.'.'.''.'.\\            ",
+  "   \"'\"'\"''\"'/.'.'.'.''.'.'.'.\\'\"'\"'\"''\"   ",
+  "           /.''.'.'.''.'.''.'.\\           ",
+  "           /'.'.'.''.'.'.'.'.\\           ",
+  "                ^^[_]^^                ",
+  "                \\_____/                ",
+];
+
+function buildTree() {
+  // ASCII pine-tree silhouette inspired by the reference art shared by the user.
+  return TREE_ROWS.map((text, i) => {
+    let kind = 'mid';
+    if (i === 0) kind = 'star';
+    else if (i < 4) kind = 'top';
+    else if (i < 10) kind = 'mid';
+    else if (i < 18) kind = 'low';
+    else kind = 'base';
+    return { text, kind };
+  });
+}
+
+const TREE = buildTree();
+
+function colorFor(ch, kind, lit) {
+  if (kind === 'star') return '#FFE8A3';
+  if (kind === 'base') {
+    if (ch === '_' || ch === '\\' || ch === '/') return '#D8AFC4';
+    if (ch === '[' || ch === ']' || ch === '^') return '#D2A57C';
+    return '#E6C8D8';
+  }
+  if (ch === '/' || ch === '\\') return '#F2C8DA';
+  if (ch === "'") return lit ? '#FFD7EB' : '#E7B9CF';
+  if (ch === '.') return lit ? '#FFF0C9' : '#E9C9DA';
+  if (ch === '"') return lit ? '#FFD3E6' : '#DFAFC8';
+  return '#EBC7D9';
+}
+
+function SnowDots({ reduce }) {
+  const dots = [
+    { left: '10%', top: '12%', size: 10, delay: 0 },
+    { left: '84%', top: '16%', size: 8, delay: 0.8 },
+    { left: '16%', top: '68%', size: 7, delay: 1.2 },
+    { left: '86%', top: '64%', size: 10, delay: 0.4 },
+    { left: '50%', top: '4%', size: 7, delay: 1.6 },
   ];
+  return (
+    <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+      {dots.map((d, i) => (
+        <span
+          key={i}
+          style={{
+            position: 'absolute',
+            left: d.left,
+            top: d.top,
+            width: d.size,
+            height: d.size,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle at 30% 30%, rgba(255,245,250,0.95), rgba(244,184,210,0.25))',
+            boxShadow: '0 0 14px rgba(244,184,210,0.35)',
+            opacity: 0.75,
+            animation: reduce ? 'none' : `softFloat ${3.4 + i * 0.4}s ease-in-out ${d.delay}s infinite`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
-  const visibleRows = (() => {
-    if (stage <= 0) return [12, 13];
-    if (stage === 1) return [5,6,7,8,9,10,11,12,13];
-    if (stage === 2) return [2,3,4,5,6,7,8,9,10,11,12,13];
-    if (stage === 3) return [1,2,3,4,5,6,7,8,9,10,11,12,13];
-    return [0,1,2,3,4,5,6,7,8,9,10,11,12,13];
-  })();
-
-  const lineColor = (ch, rowIndex) => {
-    if (rowIndex === 0) return '#E7D2A0';
-    if (ch === '*' ) return '#E8AFC6';
-    if (ch === 'o') return '#F3DCE8';
-    if (ch === '|') return '#DCCAA8';
-    if (ch === '_') return '#CFA7BC';
-    if (ch === '.' || ch === '-') return '#CFA7BC';
-    return '#D2A0B8';
-  };
+function TreeArt({ stage }) {
+  const reduce = useReducedMotion();
+  const visibleCount = useMemo(() => {
+    if (stage <= 0) return 1;
+    if (stage === 1) return 7;
+    if (stage === 2) return 13;
+    if (stage === 3) return 18;
+    return TREE.length;
+  }, [stage]);
 
   return (
-    <pre
-      aria-label="A pastel ASCII Christmas tree"
-      className="mono"
-      style={{
-        margin: 0,
-        fontSize: 'clamp(11px, 3.2vw, 18px)',
-        lineHeight: 1.18,
-        letterSpacing: '0.02em',
-        textAlign: 'center',
-        userSelect: 'none',
-        color: '#E7C2D5',
-        minHeight: '14em',
-      }}
+    <div
+      className="tree-scene"
+      aria-label="A pink ASCII Christmas tree"
+      role="img"
+      style={{ position: 'relative', width: '100%', maxWidth: 560, padding: '20px 8px 10px', perspective: '1000px', overflow: 'hidden' }}
     >
-      {rows.map((row, rIdx) => {
-        const show = visibleRows.includes(rIdx);
-        const isStar = rIdx === 0;
-        const isLightRow = [4,5,6,7,8,9].includes(rIdx);
-        return (
-          <div key={rIdx} style={{ height: '1.18em', opacity: show ? 1 : 0, transform: show ? 'translateY(0)' : 'translateY(6px)', transition: 'opacity 0.5s ease, transform 0.5s ease' }}>
-            {row.split('').map((ch, i) => {
-              let color = lineColor(ch, rIdx);
-              let twinkle = false;
-              if (stage >= 3 && isLightRow && ch === 'o') {
-                const palette = ['#F4D7E5', '#EBC6A8', '#F6E7C8', '#E7B9D0', '#F0DDEA'];
-                color = palette[(i + rIdx) % palette.length];
-                twinkle = true;
-              }
-              if (stage >= 2 && ch === '*') color = '#EBC2D5';
-              if (isStar && stage >= 4) color = '#EFD79A';
-              const reduceMotion = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              return (
-                <span
-                  key={i}
-                  style={{
-                    color,
-                    textShadow: isStar && stage >= 4 ? '0 0 10px rgba(239,215,154,0.9), 0 0 20px rgba(239,215,154,0.45)' : (twinkle ? '0 0 6px rgba(244,215,229,0.7)' : 'none'),
-                    animation: twinkle && !reduceMotion ? `twinkle ${2.2 + (i % 3) * 0.6}s ease-in-out ${(i % 5) * 0.2}s infinite` : 'none',
-                    display: 'inline-block',
-                    width: '0.62em',
-                  }}
-                >
-                  {ch === ' ' ? '\u00A0' : ch}
-                </span>
-              );
-            })}
-          </div>
-        );
-      })}
-    </pre>
+      <SnowDots reduce={reduce} />
+      <div aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '7%', width: 340, height: 340, transform: 'translateX(-50%)', borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,224,160,0.22) 0%, rgba(255,150,200,0.14) 28%, rgba(255,150,200,0.0) 72%)', filter: 'blur(2px)', pointerEvents: 'none' }} />
+      <motion.pre
+        className="mono"
+        animate={reduce ? {} : { rotateZ: [-0.35, 0.35, -0.35], y: [0, -3, 0] }}
+        transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ margin: 0, fontSize: 'clamp(8px, 2.35vw, 15px)', lineHeight: 1.16, letterSpacing: '0.01em', textAlign: 'center', userSelect: 'none', color: '#E7C2D5', transformStyle: 'preserve-3d', transform: 'rotateX(10deg)', textShadow: '0 12px 28px rgba(0,0,0,0.42)', position: 'relative', zIndex: 2, whiteSpace: 'pre' }}
+      >
+        {TREE.map((row, rIdx) => {
+          const show = rIdx < visibleCount;
+          const isStar = row.kind === 'star';
+          const lit = stage >= 3;
+          return (
+            <div
+              key={rIdx}
+              style={{ height: '1.16em', opacity: show ? 1 : 0, transform: show ? 'translateY(0) scale(1)' : 'translateY(10px) scale(0.985)', filter: show ? 'blur(0px)' : 'blur(2px)', transition: 'opacity 560ms cubic-bezier(.22,1,.36,1), transform 700ms cubic-bezier(.22,1,.36,1), filter 560ms ease', transitionDelay: `${Math.min(rIdx * 28, 260)}ms` }}
+            >
+              {row.text.split('').map((ch, i) => {
+                const color = colorFor(ch, row.kind, lit);
+                const twinkle = lit && (ch === "'" || ch === '.' || ch === '"');
+                const starGlow = isStar && ch === '*' && stage >= 4;
+                return (
+                  <span
+                    key={i}
+                    style={{ display: 'inline-block', width: '0.62em', color, textShadow: starGlow ? '0 0 10px rgba(255,235,170,0.95), 0 0 24px rgba(255,214,120,0.55), 0 0 40px rgba(255,190,120,0.25)' : (twinkle ? '0 0 8px rgba(255,215,235,0.55)' : '0 1px 2px rgba(0,0,0,0.25)'), animation: twinkle && !reduce ? `twinkle ${2.1 + (i % 5) * 0.35}s ease-in-out ${(i % 7) * 0.14}s infinite` : 'none', transform: starGlow ? 'scale(1.15)' : 'none' }}
+                  >
+                    {ch === ' ' ? '\u00A0' : ch}
+                  </span>
+                );
+              })}
+            </div>
+          );
+        })}
+      </motion.pre>
+      <div aria-hidden="true" style={{ position: 'absolute', left: '50%', bottom: 10, width: '74%', height: 30, transform: 'translateX(-50%)', borderRadius: '999px', background: 'radial-gradient(ellipse at center, rgba(240,175,203,0.26) 0%, rgba(240,175,203,0.08) 35%, transparent 72%)', filter: 'blur(2px)', zIndex: 1 }} />
+    </div>
   );
 }
 
@@ -97,69 +145,35 @@ function Present({ onOpen, opened }) {
   const reduce = useReducedMotion();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, marginTop: 10 }}>
-      <motion.button
-        type="button"
-        onClick={onOpen}
-        aria-label={opened ? 'Present opened' : 'Open the present'}
-        disabled={opened}
-        className="present-btn"
-        style={{ background: 'none', border: 'none', padding: 8, cursor: opened ? 'default' : 'pointer', position: 'relative' }}
-        animate={opened ? { scale: [1, 1.04, 0.96, 1], y: [0, -6, 0] } : (!reduce ? { y: [0, -5, 0] } : {})}
-        transition={opened ? { duration: 0.7 } : { duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-        whileTap={opened ? {} : { scale: 0.98 }}
-      >
-        <div style={{ position: 'relative', width: 140, height: 120 }}>
-          {/* lid */}
-          <motion.div
-            animate={opened ? { y: -42, rotate: -12, x: 10, opacity: 0.9 } : { y: 0, rotate: 0, x: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            style={{ position: 'absolute', left: 10, top: 20, width: 120, height: 28, background: 'linear-gradient(180deg, #5A3146, #3E2031)', border: '1px solid rgba(244,184,210,0.28)', borderRadius: '6px 6px 3px 3px', zIndex: 3, boxShadow: '0 4px 8px rgba(0,0,0,0.24)' }}
-          >
-            <div style={{ position: 'absolute', left: '50%', top: -2, transform: 'translateX(-50%)', width: 16, height: 32, background: 'rgba(255,240,246,0.12)', borderLeft: '1px solid rgba(244,184,210,0.25)', borderRight: '1px solid rgba(244,184,210,0.25)' }} />
-            <div style={{ position: 'absolute', left: '50%', top: -10, transform: 'translateX(-50%)', width: 34, height: 16 }}>
-              <span style={{ position: 'absolute', left: 0, top: 4, width: 16, height: 10, border: '1px solid rgba(244,184,210,0.25)', borderRadius: '10px 10px 2px 10px', background: 'rgba(255,240,246,0.12)', transform: 'rotate(-15deg)' }} />
-              <span style={{ position: 'absolute', right: 0, top: 4, width: 16, height: 10, border: '1px solid rgba(244,184,210,0.25)', borderRadius: '10px 10px 10px 2px', background: 'rgba(255,240,246,0.12)', transform: 'rotate(15deg)' }} />
+      <motion.button type="button" onClick={onOpen} aria-label={opened ? 'Present opened' : 'Open the present'} disabled={opened} style={{ background: 'none', border: 'none', padding: 8, cursor: opened ? 'default' : 'pointer', position: 'relative' }} animate={opened ? { scale: [1, 1.04, 0.96, 1], y: [0, -6, 0] } : (!reduce ? { y: [0, -6, 0], rotate: [0, -0.6, 0.6, 0] } : {})} transition={opened ? { duration: 0.7 } : { duration: 3.2, repeat: Infinity, ease: 'easeInOut' }} whileTap={opened ? {} : { scale: 0.98 }}>
+        <div style={{ position: 'relative', width: 150, height: 128, filter: 'drop-shadow(0 16px 24px rgba(0,0,0,0.35))' }}>
+          <motion.div animate={opened ? { y: -44, rotate: -14, x: 12, opacity: 0.95 } : { y: 0, rotate: 0, x: 0 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }} style={{ position: 'absolute', left: 12, top: 24, width: 126, height: 30, background: 'linear-gradient(180deg, #6A3A55 0%, #412233 100%)', border: '1px solid rgba(244,184,210,0.30)', borderRadius: '8px 8px 4px 4px', zIndex: 3, boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.16)' }}>
+            <div style={{ position: 'absolute', left: '50%', top: -2, transform: 'translateX(-50%)', width: 18, height: 34, background: 'linear-gradient(180deg, rgba(255,236,244,0.32), rgba(255,236,244,0.12))', borderLeft: '1px solid rgba(244,184,210,0.25)', borderRight: '1px solid rgba(244,184,210,0.25)' }} />
+            <div style={{ position: 'absolute', left: '50%', top: -12, transform: 'translateX(-50%)', width: 38, height: 18 }}>
+              <span style={{ position: 'absolute', left: 0, top: 4, width: 18, height: 11, border: '1px solid rgba(244,184,210,0.3)', borderRadius: '10px 10px 2px 10px', background: 'rgba(255,240,246,0.16)', transform: 'rotate(-15deg)' }} />
+              <span style={{ position: 'absolute', right: 0, top: 4, width: 18, height: 11, border: '1px solid rgba(244,184,210,0.3)', borderRadius: '10px 10px 10px 2px', background: 'rgba(255,240,246,0.16)', transform: 'rotate(15deg)' }} />
             </div>
           </motion.div>
-          {/* box */}
-          <div style={{ position: 'absolute', left: 14, top: 44, width: 112, height: 68, background: 'linear-gradient(180deg, #4A2A3A, #2F1A27)', border: '1px solid rgba(244,184,210,0.28)', borderRadius: '3px 3px 8px 8px', boxShadow: '0 10px 18px rgba(0,0,0,0.28)' }}>
-            <div style={{ position: 'absolute', left: '50%', top: 0, transform: 'translateX(-50%)', width: 16, height: '100%', background: 'rgba(255,240,246,0.12)', borderLeft: '1px solid rgba(244,184,210,0.25)', borderRight: '1px solid rgba(244,184,210,0.25)' }} />
-            <div style={{ position: 'absolute', left: 8, bottom: 8, width: 24, height: 20, background: 'rgba(40,24,34,0.96)', border: '1px solid rgba(244,184,210,0.22)', borderRadius: 2, transform: 'rotate(-4deg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ position: 'absolute', left: 18, top: 50, width: 114, height: 72, background: 'linear-gradient(180deg, #553046 0%, #2F1A27 100%)', border: '1px solid rgba(244,184,210,0.28)', borderRadius: '4px 4px 10px 10px', boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12)' }}>
+            <div style={{ position: 'absolute', left: '50%', top: 0, transform: 'translateX(-50%)', width: 18, height: '100%', background: 'linear-gradient(180deg, rgba(255,236,244,0.26), rgba(255,236,244,0.10))', borderLeft: '1px solid rgba(244,184,210,0.25)', borderRight: '1px solid rgba(244,184,210,0.25)' }} />
+            <div style={{ position: 'absolute', left: 10, bottom: 10, width: 28, height: 20, background: 'rgba(40,24,34,0.96)', border: '1px solid rgba(244,184,210,0.22)', borderRadius: 2, transform: 'rotate(-5deg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <span style={{ fontFamily: '"Caveat", cursive', fontSize: 14, color: '#F0BFD5', lineHeight: 1 }}>for you</span>
             </div>
-            <div style={{ position: 'absolute', right: 10, top: 10, color: '#E2BFD2', fontSize: 10 }} aria-hidden="true">â™¡</div>
+            <div style={{ position: 'absolute', right: 10, top: 10, color: '#E2BFD2', fontSize: 10 }} aria-hidden="true">♡</div>
           </div>
-
           {opened && (
             <>
-              {[...Array(8)].map((_, i) => (
-                <motion.span
-                  key={i}
-                  aria-hidden="true"
-                  initial={{ opacity: 0, x: 70, y: 40, scale: 0.4 }}
-                  animate={{ opacity: [0, 1, 0], x: 70 + (i - 3.5) * 18, y: [40, -10 - (i % 3) * 14, -35], scale: [0.4, 1, 0.8] }}
-                  transition={{ duration: 1.4, delay: i * 0.05, ease: 'easeOut' }}
-                  style={{ position: 'absolute', color: ['#E8A0BF','#EBCB9A','#D8A7C0','#F0D5E2'][i % 4], fontSize: 14, pointerEvents: 'none' }}
-                >
-                  {['â™¡','âœ¦','Ëš','âœ§','â™¡','â‹†','â™¡','âœ¦'][i]}
+              {[...Array(10)].map((_, i) => (
+                <motion.span key={i} aria-hidden="true" initial={{ opacity: 0, x: 75, y: 45, scale: 0.4 }} animate={{ opacity: [0, 1, 0], x: 75 + (i - 4.5) * 18, y: [45, -12 - (i % 4) * 14, -42], scale: [0.4, 1.05, 0.85] }} transition={{ duration: 1.5, delay: i * 0.04, ease: 'easeOut' }} style={{ position: 'absolute', color: ['#F2C4D8', '#F0D8A8', '#E8BBD0', '#F6E8F0'][i % 4], fontSize: 14 + (i % 2) * 2, pointerEvents: 'none' }}>
+                  {['♡', '✦', '˚', '✧', '♡', '⋆', '✦', '♡', '˚', '✧'][i]}
                 </motion.span>
               ))}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: [0, 0.9, 0], scale: [0.6, 1.2, 1.5] }}
-                transition={{ duration: 1.2 }}
-                style={{ position: 'absolute', left: '50%', top: '35%', width: 120, height: 120, marginLeft: -60, marginTop: -60, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,246,220,0.9) 0%, rgba(255,240,245,0.0) 70%)', pointerEvents: 'none', zIndex: 4 }}
-              />
+              <motion.div initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: [0, 0.9, 0], scale: [0.6, 1.2, 1.6] }} transition={{ duration: 1.2 }} style={{ position: 'absolute', left: '50%', top: '35%', width: 140, height: 140, marginLeft: -70, marginTop: -70, borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,232,190,0.75) 0%, rgba(255,190,220,0.18) 30%, rgba(255,240,245,0.0) 72%)', pointerEvents: 'none', zIndex: 4 }} />
             </>
           )}
         </div>
       </motion.button>
-
-      {!opened && (
-        <p className="hand" style={{ fontSize: 24, color: '#F0D2E0', textAlign: 'center' }}>
-          tap the present, baby â™¡
-        </p>
-      )}
+      {!opened && <p className="hand" style={{ fontSize: 24, color: '#F0D2E0', textAlign: 'center' }}>tap the present, baby ♡</p>}
     </div>
   );
 }
@@ -191,57 +205,30 @@ export default function ChristmasTree({ onNext }) {
 
   return (
     <section className="screen" aria-label="Christmas tree reveal" style={{ justifyContent: 'flex-start', paddingTop: 'calc(34px + env(safe-area-inset-top, 0px))' }}>
-      <div style={{ width: '100%', maxWidth: 480, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <motion.p
-          className="chapter-title"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          style={{ marginBottom: 8 }}
-        >
-          a little christmas surprise
-        </motion.p>
-
-        <div style={{ width: '100%', display: 'flex', justifyContent: 'center', padding: '10px 0 0' }}>
-          <TreeArt stage={stage} />
+      <div style={{ width: '100%', maxWidth: 600, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <motion.p className="chapter-title" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.01 : 0.6 }} style={{ marginBottom: 10 }}>a little christmas surprise</motion.p>
+        <div className="scene-stage" style={{ width: '100%', padding: '16px 10px 8px', marginBottom: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+            <TreeArt stage={stage} />
+          </div>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: stage >= 4 ? 1 : 0, y: stage >= 4 ? 0 : 8 }}
-          transition={{ duration: reduce ? 0.01 : 0.6 }}
-          style={{ display: 'flex', alignItems: 'flex-end', gap: 12, marginTop: 6, marginBottom: 6, width: '100%', justifyContent: 'center' }}
-        >
+        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: stage >= 4 ? 1 : 0, y: stage >= 4 ? 0 : 8 }} transition={{ duration: reduce ? 0.01 : 0.6 }} style={{ display: 'flex', alignItems: 'flex-end', gap: 12, marginTop: 6, marginBottom: 6, width: '100%', justifyContent: 'center' }}>
           <Bunny state={opened ? 'happy' : 'idle'} size="sm" />
-          <div className="soft-card" style={{ padding: '10px 14px', maxWidth: 220 }}>
-            <p className="hand" style={{ fontSize: 20, color: '#F0D2E0', lineHeight: 1.3, textAlign: 'center' }}>
-              i found something for you, kyra!! â™¡
-            </p>
+          <div className="soft-card" style={{ padding: '10px 14px', maxWidth: 240 }}>
+            <p className="hand" style={{ fontSize: 20, color: '#F0D2E0', lineHeight: 1.3, textAlign: 'center' }}>i found something for you, kyra!! ♡</p>
           </div>
         </motion.div>
-
         <AnimatePresence>
           {presentVisible && (
-            <motion.div
-              initial={{ opacity: 0, y: 16, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: reduce ? 0.01 : 0.7, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <motion.div initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduce ? 0.01 : 0.7, ease: [0.22, 1, 0.36, 1] }}>
               <Present onOpen={handleOpen} opened={opened} />
             </motion.div>
           )}
         </AnimatePresence>
-
         <AnimatePresence>
           {showNext && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduce ? 0.01 : 0.5 }}
-              style={{ marginTop: 22 }}
-            >
-              <button className="btn-pink" onClick={onNext}>
-                <span aria-hidden="true">â™¡</span> open our memories <span aria-hidden="true">â™¡</span>
-              </button>
+            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduce ? 0.01 : 0.5 }} style={{ marginTop: 22 }}>
+              <button className="btn-pink" onClick={onNext}><span aria-hidden="true">♡</span> open our memories <span aria-hidden="true">♡</span></button>
             </motion.div>
           )}
         </AnimatePresence>
@@ -249,5 +236,3 @@ export default function ChristmasTree({ onNext }) {
     </section>
   );
 }
-
-

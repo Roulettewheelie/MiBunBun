@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import PhotoFrame from '../PhotoFrame';
@@ -97,7 +97,7 @@ export default function DominoScene({ onNext }) {
                     transition={{ delay: reduce ? 0 : 0.25, duration: 0.4 }}
                     style={{ position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%) rotate(-4deg)', zIndex: 3, background: '#F3DCA8', color: '#F0DCA8', border: '1px solid rgba(240,220,168,0.35)', padding: '4px 10px', borderRadius: 999, fontFamily: '"DM Mono", monospace', fontSize: 9, letterSpacing: '0.12em', boxShadow: '0 4px 10px rgba(0,0,0,0.22)' }}
                   >
-                    â™¡ THE DOM â™¡
+                    ♡ THE DOM ♡
                   </motion.div>
 
                   <button
@@ -142,14 +142,14 @@ export default function DominoScene({ onNext }) {
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
                       <p className="hand" style={{ fontSize: 22, color: '#F0C9DB', textAlign: 'center' }}>the bunny has something for the boss...</p>
                       <button type="button" className="btn-pink" onClick={deliverCarrot}>
-                        give domino the carrot <span aria-hidden="true">â™¡</span>
+                        give domino the carrot <span aria-hidden="true">♡</span>
                       </button>
                     </div>
                   ) : (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
                       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
                         <Bunny state="carryingCarrot" size="sm" />
-                        <span aria-hidden="true" style={{ color: '#D7A8BE', fontSize: 18, paddingBottom: 10 }}>â†’</span>
+                        <span aria-hidden="true" style={{ color: '#D7A8BE', fontSize: 18, paddingBottom: 10 }}>→</span>
                         <div className="soft-card" style={{ padding: '10px 14px', background: 'rgba(38, 24, 33, 0.96)' }}>
                           <p className="mono" style={{ fontSize: 10, color: '#F0C9DB', letterSpacing: '0.06em' }}>for domino</p>
                           <p className="hand" style={{ fontSize: 22, color: '#F0BFD5' }}>one carrot, delivered</p>
@@ -171,10 +171,10 @@ export default function DominoScene({ onNext }) {
           </div>
         )}
 
-        <Divider symbol="â€" />
+        <Divider symbol="❀" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          {phase === 'delivered' ? 'one last thing' : 'continue'} <span aria-hidden="true">â™¡</span>
+          {phase === 'delivered' ? 'one last thing' : 'continue'} <span aria-hidden="true">♡</span>
         </button>
       </div>
     </section>

@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -26,7 +26,7 @@ function PhotoWithFallback({ src, alt, style, className }) {
         aria-label={alt}
         role="img"
       >
-        <span aria-hidden="true" style={{ fontSize: 22, color: '#E8C6D8' }}>â™¡</span>
+        <span aria-hidden="true" style={{ fontSize: 22, color: '#E8C6D8' }}>♡</span>
         <span className="hand" style={{ fontSize: 22, lineHeight: 1.3 }}>a photo belongs here</span>
         <span className="mono" style={{ fontSize: 9, letterSpacing: '0.08em', opacity: 0.8, wordBreak: 'break-word' }}>
           place {src.replace('/assets/images/', '')} in public/assets/images
@@ -88,7 +88,7 @@ export default function NailsMemory({ onNext }) {
                 />
               </div>
               <p className="hand" style={{ marginTop: 14, fontSize: 24, color: '#F0C9DB', textAlign: 'center' }}>
-                the very first glimpse â™¡
+                the very first glimpse ♡
               </p>
               <p className="mono" style={{ marginTop: 6, fontSize: 9, color: '#D0B1C2', textAlign: 'center', letterSpacing: '0.1em' }}>
                 tap to flip
@@ -115,8 +115,8 @@ export default function NailsMemory({ onNext }) {
                 justifyContent: 'center',
               }}
             >
-              <div aria-hidden="true" style={{ position: 'absolute', top: 14, left: 16, color: '#EBC6D8', fontSize: 16 }}>âœ¦</div>
-              <div aria-hidden="true" style={{ position: 'absolute', bottom: 16, right: 18, color: '#EBC6D8', fontSize: 14 }}>â™¡</div>
+              <div aria-hidden="true" style={{ position: 'absolute', top: 14, left: 16, color: '#EBC6D8', fontSize: 16 }}>✦</div>
+              <div aria-hidden="true" style={{ position: 'absolute', bottom: 16, right: 18, color: '#EBC6D8', fontSize: 14 }}>♡</div>
               <p className="hand" style={{ fontSize: 30, lineHeight: 1.6, color: '#F0DCE6', textAlign: 'center', whiteSpace: 'pre-line', maxWidth: 260 }}>
                 {NAILS_MEMORY.back}
               </p>
@@ -140,10 +140,10 @@ export default function NailsMemory({ onNext }) {
           </div>
         </div>
 
-        <Divider symbol="âœ¦" />
+        <Divider symbol="✦" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          keep going <span aria-hidden="true">â™¡</span>
+          keep going <span aria-hidden="true">♡</span>
         </button>
       </div>
     </section>

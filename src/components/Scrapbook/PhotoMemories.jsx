@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import PhotoFrame from '../PhotoFrame';
@@ -52,8 +52,8 @@ export default function PhotoMemories({ onNext }) {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
         >
-          <div aria-hidden="true" style={{ position: 'absolute', top: -10, right: 24, color: '#EBC6D8', fontSize: 16 }}>âœ§</div>
-          <div aria-hidden="true" style={{ position: 'absolute', top: 30, left: -6, color: '#EBC6D8', fontSize: 12 }}>Ëš</div>
+          <div aria-hidden="true" style={{ position: 'absolute', top: -10, right: 24, color: '#EBC6D8', fontSize: 16 }}>✧</div>
+          <div aria-hidden="true" style={{ position: 'absolute', top: 30, left: -6, color: '#EBC6D8', fontSize: 12 }}>˚</div>
 
           <motion.div
             key={index}
@@ -91,7 +91,7 @@ export default function PhotoMemories({ onNext }) {
               disabled={index === 0}
               style={{ minWidth: 64, opacity: index === 0 ? 0.45 : 1, padding: '10px 14px' }}
             >
-              <span aria-hidden="true">â†</span>
+              <span aria-hidden="true">←</span>
             </button>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }} aria-label={`Photo ${index + 1} of ${total}`}>
@@ -127,7 +127,7 @@ export default function PhotoMemories({ onNext }) {
               disabled={index === total - 1}
               style={{ minWidth: 64, opacity: index === total - 1 ? 0.45 : 1, padding: '10px 14px' }}
             >
-              <span aria-hidden="true">â†’</span>
+              <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>
@@ -149,10 +149,10 @@ export default function PhotoMemories({ onNext }) {
           {PHOTO_MEMORIES.closing}
         </p>
 
-        <Divider symbol="â™¡" />
+        <Divider symbol="♡" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          next memory <span aria-hidden="true">â™¡</span>
+          next memory <span aria-hidden="true">♡</span>
         </button>
       </div>
     </section>

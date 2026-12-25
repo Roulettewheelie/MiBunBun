@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -46,7 +46,7 @@ export default function LoveStatistics({ onNext }) {
   return (
     <section className="screen screen-top scroll-screen" aria-label="Our Discord love statistics">
       <div style={{ width: '100%', maxWidth: 500, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <SectionHeading label="memory 03" title="our love, in numbers â™¡" note="a tiny count of big feelings" />
+        <SectionHeading label="memory 03" title="our love, in numbers ♡" note="a tiny count of big feelings" />
 
         <div className="paper-card" style={{ width: '100%', padding: '22px 18px 18px', marginBottom: 18 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 16, borderBottom: '1px solid rgba(244,184,210,0.18)', paddingBottom: 12 }}>
@@ -54,7 +54,7 @@ export default function LoveStatistics({ onNext }) {
               <p className="mono" style={{ fontSize: 10, letterSpacing: '0.16em', color: '#E6C2D5' }}>LOVE_STATS.log</p>
               <p className="mono" style={{ fontSize: 9, color: '#D5B7C7', marginTop: 4, letterSpacing: '0.06em' }}>historical discord counts</p>
             </div>
-            <span className="mono" aria-hidden="true" style={{ fontSize: 11, color: '#D4A8BE' }}>â™¡â™¡â™¡</span>
+            <span className="mono" aria-hidden="true" style={{ fontSize: 11, color: '#D4A8BE' }}>♡♡♡</span>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -103,7 +103,7 @@ export default function LoveStatistics({ onNext }) {
                 {phase >= 2 ? (
                   <>
                     <span style={{ display: 'block' }}>ERROR: LOVE CANNOT BE CALCULATED</span>
-                    <span style={{ display: 'block', color: '#F2AFCB' }}>RESULT: INFINITE â™¡</span>
+                    <span style={{ display: 'block', color: '#F2AFCB' }}>RESULT: INFINITE ♡</span>
                   </>
                 ) : (
                   <span style={{ color: '#D5B7C7' }}>calculating...</span>
@@ -117,10 +117,10 @@ export default function LoveStatistics({ onNext }) {
           476 little proofs, and still counting.
         </p>
 
-        <Divider symbol="âœ§" />
+        <Divider symbol="✧" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          next memory <span aria-hidden="true">â™¡</span>
+          next memory <span aria-hidden="true">♡</span>
         </button>
       </div>
     </section>

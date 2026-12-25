@@ -1,4 +1,4 @@
-﻿/* Shared animation helpers (kept lightweight; main animations use Framer Motion + inline styles). */
+/* Shared animation helpers (kept lightweight; main animations use Framer Motion + inline styles). */
 
 @keyframes softFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
 @keyframes sparkle { 0%, 100% { opacity: 0.2; transform: scale(0.85) rotate(0deg); } 50% { opacity: 0.85; transform: scale(1.1) rotate(10deg); } }

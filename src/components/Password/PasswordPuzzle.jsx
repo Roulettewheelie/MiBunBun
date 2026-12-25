@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { WRONG_ANSWER_LINES } from '../../data/memories';
@@ -113,7 +113,7 @@ export default function PasswordPuzzle({ onUnlock }) {
                 style={{ position: 'absolute', top: -10, right: -6, color: '#F2AFCB', fontSize: 18 }}
                 aria-hidden="true"
               >
-                â™¡
+                ♡
               </motion.span>
             )}
             <Bunny state={bunnyState} size="lg" />
@@ -153,7 +153,7 @@ export default function PasswordPuzzle({ onUnlock }) {
           transition={{ duration: status === 'wrong' ? 0.4 : 0.8 }}
         >
           <div style={{ textAlign: 'center', marginBottom: 18 }}>
-            <p className="mono" style={{ fontSize: 10, letterSpacing: '0.22em', color: '#E6C2D5', marginBottom: 10 }}>â™¡ A LITTLE QUESTION â™¡</p>
+            <p className="mono" style={{ fontSize: 10, letterSpacing: '0.22em', color: '#E6C2D5', marginBottom: 10 }}>♡ A LITTLE QUESTION ♡</p>
             <h1 className="serif" style={{ fontSize: 'clamp(26px, 6.5vw, 34px)', lineHeight: 1.2, color: '#FFF1F6', fontWeight: 500, textWrap: 'balance' }}>
               When did we first meet?
             </h1>
@@ -201,9 +201,9 @@ export default function PasswordPuzzle({ onUnlock }) {
               style={{ width: '100%', marginTop: 4 }}
             >
               {status === 'correct' || status === 'unlocking' ? (
-                <><span aria-hidden="true">â™¡</span> CORRECT <span aria-hidden="true">â™¡</span></>
+                <><span aria-hidden="true">♡</span> CORRECT <span aria-hidden="true">♡</span></>
               ) : (
-                <><span aria-hidden="true">â™¡</span> UNLOCK <span aria-hidden="true">â™¡</span></>
+                <><span aria-hidden="true">♡</span> UNLOCK <span aria-hidden="true">♡</span></>
               )}
             </button>
           </form>
@@ -219,7 +219,7 @@ export default function PasswordPuzzle({ onUnlock }) {
                 role="status"
                 aria-live="polite"
               >
-                you remembered â™¡
+                you remembered ♡
               </motion.p>
             )}
           </AnimatePresence>

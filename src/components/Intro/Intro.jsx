@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 
@@ -39,10 +39,10 @@ export default function Intro({ onNext }) {
     <section className="screen" aria-label="Opening scene">
       <div className='scene-stage' style={{ width: '100%', maxWidth: 520, margin: '0 auto', textAlign: 'center', position: 'relative', minHeight: 'min(72vh, 640px)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '28px 18px' }}>
 
-        <div aria-hidden="true" style={{ position: 'absolute', top: '8%', left: '10%', color: '#F0BFD5', fontSize: 18 }}>âœ¦</div>
-        <div aria-hidden="true" style={{ position: 'absolute', top: '16%', right: '12%', color: '#DDA7C2', fontSize: 14 }}>Ëš</div>
-        <div aria-hidden="true" style={{ position: 'absolute', bottom: '24%', left: '14%', color: '#F0BFD5', fontSize: 12 }}>â‹†</div>
-        <div aria-hidden="true" style={{ position: 'absolute', bottom: '18%', right: '10%', color: '#DDA7C2', fontSize: 16 }}>â™¡</div>
+        <div aria-hidden="true" style={{ position: 'absolute', top: '8%', left: '10%', color: '#F0BFD5', fontSize: 18 }}>✦</div>
+        <div aria-hidden="true" style={{ position: 'absolute', top: '16%', right: '12%', color: '#DDA7C2', fontSize: 14 }}>˚</div>
+        <div aria-hidden="true" style={{ position: 'absolute', bottom: '24%', left: '14%', color: '#F0BFD5', fontSize: 12 }}>⋆</div>
+        <div aria-hidden="true" style={{ position: 'absolute', bottom: '18%', right: '10%', color: '#DDA7C2', fontSize: 16 }}>♡</div>
 
         <div style={{ minHeight: 120, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-end', gap: 10, marginBottom: 28 }}>
           {LINES.map((line, i) => (
@@ -119,7 +119,7 @@ export default function Intro({ onNext }) {
             the bunny found something...
           </p>
           <button className="btn-pink" onClick={onNext} aria-label="Follow the bunny">
-            <span aria-hidden="true">â™¡</span> come see <span aria-hidden="true">â™¡</span>
+            <span aria-hidden="true">♡</span> come see <span aria-hidden="true">♡</span>
           </button>
         </motion.div>
       </div>

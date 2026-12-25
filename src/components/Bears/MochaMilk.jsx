@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -26,7 +26,7 @@ function GifFrame({ src, alt }) {
           aria-label={alt}
         >
           <div aria-hidden="true" style={{ fontFamily: '"DM Mono", monospace', fontSize: 20, color: '#E8C6D8', lineHeight: 1.2 }}>
-            Ê• â€¢á´¥â€¢Ê”
+            ʕ •ᴥ•ʔ
           </div>
           <p className="hand" style={{ fontSize: 22, lineHeight: 1.3 }}>a cute bear gif belongs here</p>
           <p className="mono" style={{ fontSize: 9, letterSpacing: '0.06em', wordBreak: 'break-word', maxWidth: 220 }}>
@@ -92,7 +92,7 @@ export default function MochaMilk({ onNext }) {
   return (
     <section className="screen screen-top scroll-screen" aria-label="Mocha and Milk Bear">
       <div style={{ width: '100%', maxWidth: 500, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-        <SectionHeading label="memory 06" title="us, but as two little bears â™¡" note="soft, silly, and very us" />
+        <SectionHeading label="memory 06" title="us, but as two little bears ♡" note="soft, silly, and very us" />
 
         <div
           className="paper-card"
@@ -101,7 +101,7 @@ export default function MochaMilk({ onNext }) {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
         >
-          <div aria-hidden="true" style={{ position: 'absolute', top: 10, right: 14, color: '#EBC6D8', fontSize: 14 }}>âœ§</div>
+          <div aria-hidden="true" style={{ position: 'absolute', top: 10, right: 14, color: '#EBC6D8', fontSize: 14 }}>✧</div>
 
           <AnimatePresence mode="wait">
             <motion.div
@@ -135,7 +135,7 @@ export default function MochaMilk({ onNext }) {
                 transition={{ duration: 1.2, delay: h.delay, ease: 'easeOut' }}
                 style={{ position: 'absolute', color: '#E7A9C2', fontSize: h.size }}
               >
-                â™¡
+                ♡
               </motion.span>
             ))}
           </div>
@@ -143,7 +143,7 @@ export default function MochaMilk({ onNext }) {
 
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, width: '100%', maxWidth: 390, marginBottom: 14 }}>
           <button type="button" className="btn-ghost" onClick={() => go(-1)} aria-label="Previous card" disabled={index === 0} style={{ minWidth: 64, opacity: index === 0 ? 0.45 : 1, padding: '10px 14px' }}>
-            <span aria-hidden="true">â†</span>
+            <span aria-hidden="true">←</span>
           </button>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }} aria-label={`Card ${index + 1} of ${total}`}>
             {BEAR_CARDS.map((_, i) => (
@@ -160,7 +160,7 @@ export default function MochaMilk({ onNext }) {
             ))}
           </div>
           <button type="button" className="btn-ghost" onClick={() => go(1)} aria-label="Next card" disabled={index === total - 1} style={{ minWidth: 64, opacity: index === total - 1 ? 0.45 : 1, padding: '10px 14px' }}>
-            <span aria-hidden="true">â†’</span>
+            <span aria-hidden="true">→</span>
           </button>
         </div>
 
@@ -175,7 +175,7 @@ export default function MochaMilk({ onNext }) {
 
         <div style={{ minHeight: 40, marginBottom: 10 }}>
           <p className="hand" style={{ fontSize: 24, color: '#F0C9DB', textAlign: 'center' }} aria-live="polite">
-            {who === 'mocha' ? 'i love my milk â™¡' : who === 'milk' ? 'and milk loves mocha â™¡' : 'mocha & milk, always.'}
+            {who === 'mocha' ? 'i love my milk ♡' : who === 'milk' ? 'and milk loves mocha ♡' : 'mocha & milk, always.'}
           </p>
         </div>
 
@@ -184,10 +184,10 @@ export default function MochaMilk({ onNext }) {
           <p className="hand" style={{ fontSize: 20, color: '#F0C9DB', paddingBottom: 8 }}>this is so us.</p>
         </div>
 
-        <Divider symbol="â™¡" />
+        <Divider symbol="♡" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          next memory <span aria-hidden="true">â™¡</span>
+          next memory <span aria-hidden="true">♡</span>
         </button>
       </div>
     </section>

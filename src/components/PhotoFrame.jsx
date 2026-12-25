@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 
 export default function PhotoFrame({
   src,
@@ -45,7 +45,7 @@ export default function PhotoFrame({
           aria-label={alt}
           role="img"
         >
-          <span aria-hidden="true" style={{ fontSize: 22, color: '#E8C6D8' }}>â™¡</span>
+          <span aria-hidden="true" style={{ fontSize: 22, color: '#E8C6D8' }}>♡</span>
           <span className="hand" style={{ fontSize: 22, lineHeight: 1.3 }}>
             {fallbackNote || 'a photo belongs here'}
           </span>

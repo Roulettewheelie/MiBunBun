@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import { SectionHeading, Divider } from '../Decor';
@@ -7,7 +7,7 @@ import { LOVE_CALC_STEPS, LOVE_WARNINGS } from '../../data/memories';
 function Burst({ show }) {
   const reduce = useReducedMotion();
   const pieces = useMemo(() => {
-    const symbols = ['â™¡', 'â™¥', 'âœ¦', 'âœ§', 'Ëš', 'â‹†', 'â™¡', 'âœ¿', 'âŠ¹', 'â™¡', 'âœ¦', 'Ë–', 'â™¡', 'âœ§', 'â‹†', 'â™¡', 'Ëš', 'âœ¦', 'â™¡', 'âŠ¹'];
+    const symbols = ['♡', '♥', '✦', '✧', '˚', '⋆', '♡', '✿', '⊙', '♡', '✦', '˖', '♡', '✧', '⋆', '♡', '˚', '✦', '♡', '⊙'];
     return symbols.map((sym, i) => {
       const angle = (i / symbols.length) * Math.PI * 2;
       const dist = 80 + (i % 5) * 28;
@@ -171,8 +171,8 @@ export default function LoveCalculator({ onNext }) {
               disabled={phase !== 'idle' && phase !== 'result'}
               style={{ width: '100%', marginBottom: 18 }}
             >
-              {phase === 'idle' ? (<><span aria-hidden="true">â™¡</span> CALCULATE LOVE <span aria-hidden="true">â™¡</span></>) :
-               phase === 'result' ? (<><span aria-hidden="true">â™¡</span> CALCULATED <span aria-hidden="true">â™¡</span></>) :
+              {phase === 'idle' ? (<><span aria-hidden="true">♡</span> CALCULATE LOVE <span aria-hidden="true">♡</span></>) :
+               phase === 'result' ? (<><span aria-hidden="true">♡</span> CALCULATED <span aria-hidden="true">♡</span></>) :
                'CALCULATING...'}
             </button>
 
@@ -204,7 +204,7 @@ export default function LoveCalculator({ onNext }) {
                   textShadow: phase === 'result' ? '0 4px 18px rgba(244,184,210,0.30)' : 'none',
                 }}
               >
-                {phase === 'result' ? 'âˆž%' : display}
+                {phase === 'result' ? '∞%' : display}
               </p>
 
               <div style={{ minHeight: 52, marginTop: 12, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -236,11 +236,11 @@ export default function LoveCalculator({ onNext }) {
               style={{ width: '100%', maxWidth: 420, marginTop: 20, textAlign: 'center' }}
             >
               <div className="paper-card" style={{ padding: '22px 20px', marginBottom: 18 }}>
-                <p className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: '#E6C2D5', marginBottom: 10 }}>MUHSEN â™¡ ZAKYRA</p>
+                <p className="mono" style={{ fontSize: 12, letterSpacing: '0.2em', color: '#E6C2D5', marginBottom: 10 }}>MUHSEN ♡ ZAKYRA</p>
                 <p className="serif" style={{ fontSize: 24, lineHeight: 1.6, color: '#F0DCE6', marginBottom: 10, textWrap: 'balance' }}>
                   some things were never meant to be measured.
                 </p>
-                <p className="hand" style={{ fontSize: 34, color: '#F2AFCB' }}>MY FOREVER LOVE â™¡</p>
+                <p className="hand" style={{ fontSize: 34, color: '#F2AFCB' }}>MY FOREVER LOVE ♡</p>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'center', gap: 12, minHeight: 110, marginBottom: 10 }}>
@@ -265,9 +265,9 @@ export default function LoveCalculator({ onNext }) {
                 </motion.div>
               </div>
 
-              <Divider symbol="âœ§" />
+              <Divider symbol="✧" />
               <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-                next memory <span aria-hidden="true">â™¡</span>
+                next memory <span aria-hidden="true">♡</span>
               </button>
             </motion.div>
           )}

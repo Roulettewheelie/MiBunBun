@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import Bunny from '../Bunny/Bunny';
 import PhotoFrame from '../PhotoFrame';
@@ -175,10 +175,10 @@ export default function CodeGeass({ onNext }) {
           <p className="hand" style={{ fontSize: 20, color: '#F0C9DB', paddingBottom: 8 }}>every universe, still you.</p>
         </div>
 
-        <Divider symbol="âœ¦" />
+        <Divider symbol="✦" />
 
         <button className="btn-pink" onClick={onNext} style={{ marginTop: 6 }}>
-          next memory <span aria-hidden="true">â™¡</span>
+          next memory <span aria-hidden="true">♡</span>
         </button>
       </div>
     </section>
